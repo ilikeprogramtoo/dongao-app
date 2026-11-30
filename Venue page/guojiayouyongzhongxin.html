@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div style="width: 100%;height: 100%;"><img src="../img/guojiayouyongzhongxin.jpg" style="width: 90%;margin-left: 1rem;border-radius: 1rem;"></div>
+			<div style="margin-left:1rem;margin-top: 1rem;" class="hao">
+				<b>国家游泳中心</b><br />
+				<div style="margin-top: 0.5rem;"><b>项目：<a href="">冰壶</a></b></div>
+			</div>
+			<div><p style="width: 90%;margin-left: 1rem;margin-top: 0.5rem;margin-bottom: 2rem;">&nbsp;&nbsp;国家游泳中心（National swimming center），又名“水立方”、“冰立方”，
+			位于北京市朝阳区北京奥林匹克公园内，始建于2003年12月24日，主体建筑紧邻城市中轴线，与国家体育场相对。国家游泳中心是一个关于水的建筑，水在泡沫形态下的微观分子结构经过数学理论的推演，被放大为建筑体的有机空间网架结构。
+            国家游泳中心是北京市地标建筑，2008年北京奥运会主游泳馆、标志性建筑物之一。2022年北京冬奥会北京赛区竞赛场馆之一。北京2022年冬奥会期间，转换成“冰立方”作为冰壶项目的比赛场馆，可容纳观众约4600人。根据改造方案，“水立方”成为国际首个泳池上架设冰壶赛道的场馆。</p></div>
+			<div></div>
+			<div id="tuijian">
+				<b style="margin-left: 1rem;">相关推荐</b>
+				<ul class="mui-table-view mui-table-view-chevron" id="lianjie" style="width: 100%;height: 100%;">
+				</ul>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			$.ajax({
+			    url:"../shujuku/recommend.php?id=国家游泳中心",
+			    dataType:"json",
+			    async:true,
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" )
+					  	document.getElementById('tuijian').style.display='none';
+					  else
+					  {
+					  	var table = document.body.querySelector('.mui-table-view');
+					  	var cells = document.body.querySelectorAll('.table-cell');
+					  	for (var i = 0;i < 5; i++) 
+					  	{
+					  		if(data[i].pictures!=null&&data[i].pictures!='[]')
+					  		{
+					  			var t=data[i].pictures;
+					  			var p="";
+					  			var flag=0;
+					  			for(var x=0;x<t.length;x++)
+					  			{
+					  				if(t[x]=='h')
+					  				{
+					  					for(var j=x;j<t.length;j++)
+					  					{
+					  						if(t[j]!='"')
+					  							p+=t[j];
+					  						else
+					  						{
+					  							flag=1;
+					  							break;
+					  						}
+					  					} 
+					  				}
+					  				if(flag)
+					  					break;
+					  			}
+					  			var li = document.createElement('li');
+					  			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					  							'<a href="" class="item">'+
+					  							'<div class="text">'+
+					  							'<div class="title">'+data[i].title
+					  							+'</div>'+
+					  							'<div class="introduction">'+
+					  							'<span>'+data[i].site+'</span>'+
+					  							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					  							'</div>'+
+					  							'</div>'+
+					  							'<img src="'+p+'" />'+
+					  							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					  							 +'</a>'+'</li>';
+					  		}
+					  		else
+					  		{
+					  			var li = document.createElement('li');
+					  			i.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					  							'<a href="" class="item">'+
+					  							'<div class="text">'+
+					  							'<div class="title">'+data[i].title
+					  							+'</div>'+
+					  							'<div class="introduction">'+
+					  							'<span>'+data[i].site+'</span>'+
+					  							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					  							'</div>'+
+					  							'</div>'+
+					  							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					  							 +'</a>'+'</li>';
+					  		}
+					  		table.appendChild(li);
+					  	}
+					  }
+				},
+			  error:function(){}
+			});
+			mui(".mui-table-view").on("tap","a",function() {
+			     id=$(this).find("input").val();
+			     mui.openWindow({
+			       url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+			       id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+			     });
+			});
+			mui(".hao").on("tap","a",function() {
+			     mui.openWindow({
+			       url: '../tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai=3',
+			       id:'../tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai=3'
+			     });
+			});
+		</script>
+</html>

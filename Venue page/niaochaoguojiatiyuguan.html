@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div style="width: 100%;height: 100%;"><img src="../img/niaochao.jpg" style="width: 90%;margin-left: 1rem;border-radius: 1rem;"></div>
+			<div style="margin-left: 1rem;margin-top: 1rem;">
+				<b>鸟巢国家体育馆</b><br />
+				<div style="margin-top: 0.5rem;"><b>项目：开闭幕式</b></div>
+			</div>
+			<div><p style="width: 90%;margin-left: 1rem;margin-top: 0.5rem;margin-bottom: 2rem;">&nbsp;&nbsp;国家体育场（鸟巢）位于北京奥林匹克公园中心区南部，为2008年北京奥运会的主体育场，占地20.4公顷，建筑面积25.8万平方米，可容纳观众9.1万人。 
+			举行了奥运会、残奥会开闭幕式、田径比赛及足球比赛决赛。奥运会后成为北京市民参与体育活动及享受体育娱乐的大型专业场所，并成为地标性的体育建筑和奥运遗产。
+            体育场由雅克·赫尔佐格、德梅隆、艾未未以及李兴钢等设计，由北京城建集团负责施工。体育场的形态如同孕育生命的“巢”和摇篮，寄托着人类对未来的希望。设计者们
+			对这个场馆没有做任何多余的处理，把结构暴露在外，因而自然形成了建筑的外观。2003年12月24日开工建设，2008年3月完工，总造价22.67亿元。作为国家标志性建筑，
+			2008年奥运会主体育场，国家体育场结构特点十分显著。体育场为特级体育建筑，大型体育场馆。主体结构设计使用年限100年，耐火等级为一级，抗震设防烈度8度，地下
+			工程防水等级1级。2014年4月中国当代十大建筑评审委员会从中国1000多座地标建筑中，综合年代、规模、艺术性和影响力四项指标，初评出二十个建筑。最终由此产生十
+			大当代建筑。北京鸟巢——国家体育场为初评入围建筑之一。作为北京2022年冬奥会冰上项目场馆，国家体育场改造工程将于2020年初开工。</p></div>
+			<div></div>
+			<div id="tuijian">
+				<b style="margin-left: 1rem;">相关推荐</b>
+				<ul class="mui-table-view mui-table-view-chevron" id="lianjie" style="width: 100%;height: 100%;">
+				</ul>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			$.ajax({
+			    url:"../shujuku/recommend.php?id=鸟巢",
+			    dataType:"json",
+			    async:true,
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" )
+					  	document.getElementById('tuijian').style.display='none';
+					  else
+					  {
+					  	var table = document.body.querySelector('.mui-table-view');
+					  	var cells = document.body.querySelectorAll('.table-cell');
+					  	for (var i = 0;i < 5; i++) 
+					  	{
+					  		if(data[i].pictures!=null&&data[i].pictures!='[]')
+					  		{
+					  			var t=data[i].pictures;
+					  			var p="";
+					  			var flag=0;
+					  			for(var x=0;x<t.length;x++)
+					  			{
+					  				if(t[x]=='h')
+					  				{
+					  					for(var j=x;j<t.length;j++)
+					  					{
+					  						if(t[j]!='"')
+					  							p+=t[j];
+					  						else
+					  						{
+					  							flag=1;
+					  							break;
+					  						}
+					  					} 
+					  				}
+					  				if(flag)
+					  					break;
+					  			}
+					  			var li = document.createElement('li');
+					  			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					  							'<a href="" class="item">'+
+					  							'<div class="text">'+
+					  							'<div class="title">'+data[i].title
+					  							+'</div>'+
+					  							'<div class="introduction">'+
+					  							'<span>'+data[i].site+'</span>'+
+					  							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					  							'</div>'+
+					  							'</div>'+
+					  							'<img src="'+p+'" />'+
+					  							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					  							 +'</a>'+'</li>';
+					  		}
+					  		else
+					  		{
+					  			var li = document.createElement('li');
+					  			i.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					  							'<a href="" class="item">'+
+					  							'<div class="text">'+
+					  							'<div class="title">'+data[i].title
+					  							+'</div>'+
+					  							'<div class="introduction">'+
+					  							'<span>'+data[i].site+'</span>'+
+					  							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					  							'</div>'+
+					  							'</div>'+
+					  							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					  							 +'</a>'+'</li>';
+					  		}
+					  		table.appendChild(li);
+					  	}
+					  }
+				},
+			  error:function(){}
+			});
+			mui(".mui-table-view").on("tap","a",function() {
+			     id=$(this).find("input").val();
+			     mui.openWindow({
+			       url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+			       id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+			     });
+			});
+		</script>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div style="width: 100%;height: 100%;"><img src="../img/guojiasuhuaguan.jpg" style="width: 90%;margin-left: 1rem;border-radius: 1rem;"></div>
+			<div style="margin-left: 1rem;margin-top: 1rem;" class="hao">
+				<b>国家速滑馆</b><br />
+				<div style="margin-top: 0.5rem;"><b>项目：<a href="">速度滑冰</a></b></div>
+			</div>
+			<div><p style="width: 90%;margin-left: 1rem;margin-top: 0.5rem;margin-bottom: 2rem;">&nbsp;&nbsp;国家速滑馆（“冰丝带”），位于北京市朝阳区近奥林匹克公园林萃路2号是2022年北京冬奥会北京主赛区标志性场馆、
+			唯一新建的冰上竞赛场馆。“冰丝带”的设计理念来自一个冰和速度结合的创意，22条丝带就像运动员滑过的痕迹，象征速度和激情。2016年动工建设，作为2022年中国冬奥会的场
+            馆之一，赛后将对北京市民开放，既为运动员提供训练场地也满足北京市民冬季运动的需求。2019年9月，国家速滑馆屋面系统启动安装、曲面幕墙系统安装过半。
+            2020年1月，国家速滑馆开始机电设备安装，计划2020年6月完工。 国家速滑馆将作为北京冬奥会大道速滑比赛场地。拥有亚洲最大的全冰面设计，冰面面积达1.2万平方米。
+			平时可接待超过2000人同时开展冰球、速度滑冰、花样滑冰、冰壶等所有冰上运动。2020年12月25日，北京2022年冬奥会标志性建筑国家速滑馆完工，计划于明年1月开展首次制冰工作。
+            2021年1月22日，国家速滑馆首次制冰顺利实施，成功制出速度滑冰赛道；4月7日至4月10日，将举办速度滑冰比赛。</p></div>
+			<div></div>
+			<div id="tuijian">
+				<b style="margin-left: 1rem;">相关推荐</b>
+				<ul class="mui-table-view mui-table-view-chevron" id="lianjie" style="width: 100%;height: 100%;">
+				</ul>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			$.ajax({
+			    url:"../shujuku/recommend.php?id=国家速滑馆",
+			    dataType:"json",
+			    async:true,
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" )
+					  	document.getElementById('tuijian').style.display='none';
+					  else
+					  {
+					  	var table = document.body.querySelector('.mui-table-view');
+					  	var cells = document.body.querySelectorAll('.table-cell');
+					  	for (var i = 0;i < 5; i++) 
+					  	{
+					  		if(data[i].pictures!=null&&data[i].pictures!='[]')
+					  		{
+					  			var t=data[i].pictures;
+					  			var p="";
+					  			var flag=0;
+					  			for(var x=0;x<t.length;x++)
+					  			{
+					  				if(t[x]=='h')
+					  				{
+					  					for(var j=x;j<t.length;j++)
+					  					{
+					  						if(t[j]!='"')
+					  							p+=t[j];
+					  						else
+					  						{
+					  							flag=1;
+					  							break;
+					  						}
+					  					} 
+					  				}
+					  				if(flag)
+					  					break;
+					  			}
+					  			var li = document.createElement('li');
+					  			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					  							'<a href="" class="item">'+
+					  							'<div class="text">'+
+					  							'<div class="title">'+data[i].title
+					  							+'</div>'+
+					  							'<div class="introduction">'+
+					  							'<span>'+data[i].site+'</span>'+
+					  							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					  							'</div>'+
+					  							'</div>'+
+					  							'<img src="'+p+'" />'+
+					  							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					  							 +'</a>'+'</li>';
+					  		}
+					  		else
+					  		{
+					  			var li = document.createElement('li');
+					  			i.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					  							'<a href="" class="item">'+
+					  							'<div class="text">'+
+					  							'<div class="title">'+data[i].title
+					  							+'</div>'+
+					  							'<div class="introduction">'+
+					  							'<span>'+data[i].site+'</span>'+
+					  							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					  							'</div>'+
+					  							'</div>'+
+					  							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					  							 +'</a>'+'</li>';
+					  		}
+					  		table.appendChild(li);
+					  	}
+					  }
+				},
+			  error:function(){}
+			});
+			mui(".mui-table-view").on("tap","a",function() {
+			     id=$(this).find("input").val();
+			     mui.openWindow({
+			       url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+			       id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+			     });
+			});
+			mui(".hao").on("tap","a",function() {
+			     mui.openWindow({
+			       url: '../tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai=11',
+			       id:'../tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai=11'
+			     });
+			});
+		</script>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div style="width: 100%;height: 100%;"><img src="../img/guojiatiaotaihuaxuezhongxin.jpg" style="width: 90%;margin-left: 1rem;border-radius: 1rem;"></div>
+			<div style="margin-left: 1rem;margin-top: 1rem;" class="hao">
+				<b>国家跳台滑雪中心</b><br />
+				<div style="margin-top: 0.5rem;"><b>项目：<a href="" id="10">跳台滑雪</a> 
+				 <a href="" id="4">北欧两项</a></b></div>
+			</div>
+			<div><p style="width: 90%;margin-left: 1rem;margin-top: 0.5rem;margin-bottom: 2rem;">&nbsp;&nbsp;国家跳台滑雪中心（“雪如意”），是中国首座跳台滑雪场馆，
+			主体建筑灵感来自于中国传统饰物“如意”，因此被形象地称作“雪如意”。位于张家口市崇礼区古棋路，为2022年冬奥会的比赛场馆。
+            国家跳台滑雪中心的滑道分为HS140大跳台和HS106标准跳台，140大跳台长度110米，落差135米，106标准跳台长度106米，落差115米。
+            该建筑物为2022北京-张家口冬季奥林匹克运动会跳台滑雪项目竞赛场馆，同时为2022北京-张家口冬季奥林匹克运动会张家口主办区工程量最大、
+            技术难度最高的竞赛场馆。国家跳台滑雪中心共设计两条赛道，分别由落差136.2米的大跳台赛道和落差114.7米的标准跳台赛道组成
+           （位于山下的看台区也是“雪如意”的一大亮点，其面积相当于一个标准足球场。）河北省第二届冰雪运动会将于2020年12月19日至21日在国家跳台滑雪中心举行。
+            2022北京-张家口冬季奥林匹克运动会跳台滑雪项目将在2022年2月4日至20日期间在此举行。</p></div>
+			<div></div>
+			<div id="tuijian">
+				<b style="margin-left: 1rem;">相关推荐</b>
+				<ul class="mui-table-view mui-table-view-chevron" id="lianjie" style="width: 100%;height: 100%;">
+				</ul>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			$.ajax({
+			    url:"../shujuku/recommend.php?id=国家跳台滑雪中心",
+			    dataType:"json",
+			    async:true,
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" )
+					  	document.getElementById('tuijian').style.display='none';
+					 else
+					 {
+					 	var table = document.body.querySelector('.mui-table-view');
+					 	var cells = document.body.querySelectorAll('.table-cell');
+					 	for (var i = 0;i < 5; i++) 
+					 	{
+					 		if(data[i].pictures!=null&&data[i].pictures!='[]')
+					 		{
+					 			var t=data[i].pictures;
+					 			var p="";
+					 			var flag=0;
+					 			for(var x=0;x<t.length;x++)
+					 			{
+					 				if(t[x]=='h')
+					 				{
+					 					for(var j=x;j<t.length;j++)
+					 					{
+					 						if(t[j]!='"')
+					 							p+=t[j];
+					 						else
+					 						{
+					 							flag=1;
+					 							break;
+					 						}
+					 					} 
+					 				}
+					 				if(flag)
+					 					break;
+					 			}
+					 			var li = document.createElement('li');
+					 			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					 							'<a href="" class="item">'+
+					 							'<div class="text">'+
+					 							'<div class="title">'+data[i].title
+					 							+'</div>'+
+					 							'<div class="introduction">'+
+					 							'<span>'+data[i].site+'</span>'+
+					 							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					 							'</div>'+
+					 							'</div>'+
+					 							'<img src="'+p+'" />'+
+					 							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					 							 +'</a>'+'</li>';
+					 		}
+					 		else
+					 		{
+					 			var li = document.createElement('li');
+					 			i.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+					 							'<a href="" class="item">'+
+					 							'<div class="text">'+
+					 							'<div class="title">'+data[i].title
+					 							+'</div>'+
+					 							'<div class="introduction">'+
+					 							'<span>'+data[i].site+'</span>'+
+					 							'<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+					 							'</div>'+
+					 							'</div>'+
+					 							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+					 							 +'</a>'+'</li>';
+					 		}
+					 		table.appendChild(li);
+					 	}
+					 }
+				},
+			  error:function(){}
+			});
+			mui(".mui-table-view").on("tap","a",function() {
+			     id=$(this).find("input").val();
+			     mui.openWindow({
+			       url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+			       id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+			     });
+			});
+			mui(".hao").on("tap","a",function() {
+				id=$(this).attr('id');
+			     mui.openWindow({
+			       url: '../tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai='+id,
+			       id:'../tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai='+id
+			     });
+			});
+		</script>
+</html>
