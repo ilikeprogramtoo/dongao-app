@@ -1,0 +1,684 @@
+
+.body{
+	width: 100%;
+	height: 100%;
+	clear: both;
+	display: block;
+	position: absolute;
+}
+.container{
+	width: 100%;
+	height: 15%;
+	float: left;
+	text-align: center;
+	
+	background-image: url(../img/xueshan.gif);
+	position: fixed;
+	top: 0;
+	z-index: 999;
+}
+.container1{
+	width: 100%;
+	height: 3rem;
+	text-align: center;
+	position: fixed;
+	bottom: 0;
+	z-index: 999;
+}
+.center{
+	float: left;
+	width: 100%;
+	height: 70%;
+	display: block;
+}
+.center1{
+	float: left;
+	position: fixed;
+	width:100%;
+	height:30px;
+	background-color: #ffffff;
+	overflow: hidden;
+}
+.center1 a{
+	color: #9c9c9c;
+	margin-left: 1rem;
+	font-size: 1.1rem;
+}
+.center1 a:hover{
+	color: #002DFF;
+}
+.nav-list {
+	width: 90%;
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	margin: 0;
+	padding-left: 0px;
+	padding-bottom: 50px;
+	-webkit-overflow-scrolling: touch;
+}
+.nav-list1 {
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	margin: 0;
+	padding-left: 0px;
+	-webkit-overflow-scrolling: touch;
+}
+.nav-list3 {
+	width: 100%;
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-left: 0px;
+	padding-bottom: 40px;
+	-webkit-overflow-scrolling: touch;
+}
+.center3{
+	float: left;
+	position: flex;
+	top: 6rem;
+	width:100%;
+	height:0;
+	text-align: center;
+	background-color: #ffffff;
+	z-index: 3;
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+	margin: 0;
+	padding-left: 0px;
+	padding-bottom: 45px;
+	-webkit-overflow-scrolling: touch;
+	overflow: hidden;
+}
+.center3 a{
+	color: #000000;
+    margin-top: 2rem;
+	margin-left: 1rem;
+	font-size: 1.1rem;
+	text-align: center;
+}
+.center2{
+	float: left;
+	height: 3.125rem;
+}
+.img1{
+	margin-top: 30px;
+	width:15%;
+	text-align: center;
+	float: left;
+}
+.header{
+	width: 70%;
+	height: 30px;
+	float: left;
+	margin-top: 20px;
+}
+.header form{
+	background-color: #FFFFFF;
+	width: 100%;
+	height: 40px;
+	margin: 0 auto;
+	line-height: 2.2rem;
+	border-radius: 2.2rem;
+	margin-top: 20px;
+}
+.header input{
+	width: 65%;
+	border: 0;
+}
+.header button{
+	border: 0;
+	font-size: 1.5rem;
+	font-weight: lighter;
+}
+
+.img{
+	height: 3.5rem;
+	border-radius: 0.3rem;
+}
+.text{
+	color: #000000;
+	font-size: 0.8rem;
+}
+.title{
+	color: #000000;
+}
+.ul{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.item{
+	display: inline-block;
+}
+.item img{
+	height: 6rem;
+	border-radius: 0.5rem;
+	float: left;
+	width: 30%;
+}
+.item .text{
+	margin-left: 1.2rem;
+	float: left;
+	width: 70%;
+	margin: 0;
+	margin-bottom: 2rem;
+}
+.item .title{
+	color: #000000;
+	font-size: 1rem;
+	white-space: pre-line;
+	word-wrap: break-word;
+}
+.item .introduction{
+	font-size: 0.8rem;
+	margin-top: 2.5rem;
+	color: #AAAAAA;
+	width: 100%;
+}
+.list{
+	width: 100%;
+	float: left;
+}
+.list1{
+	width: 100%;
+	float: left;
+	background-color: #FFFFFF;
+}
+.ziti{
+	font-size: 1.2rem;
+	color: #000000;
+	margin-bottom: 0.8rem;
+}
+.xunhuan img{
+	width: 100%;
+	height: 200px;
+	margin-bottom: 1.8rem;
+	border-radius: 1.8rem;
+}
+.page{
+	float: right;
+	font-size: 1.1rem;
+	color: #0062CC;
+}
+.guan{
+	width: 100%;
+	display: block;
+	background-color: #FFFFFF;
+	margin-top: 0.2rem;
+	overflow: auto;
+	height: 42%;
+}
+.img3 img{
+	width: 40%;
+	height: 10rem;
+    margin: 0.5rem;
+	margin-left: 1rem;
+}
+.img2 img{
+	width:90%;
+	height: 20%;
+	margin-left: 1rem;
+}
+.write{
+	font-size: 1.1rem;
+	margin-top: 1.2rem;
+	color: #6D6D72;
+	margin-left: 1rem;
+	margin-right: 1rem;
+}
+.write1{
+	font-size: 1.1rem;
+	height: 3rem;
+	color: #6D6D72;
+	margin-left: 1rem;
+}
+.write2 span{
+	font-size: 0.9rem;
+	margin-top: 0.5rem;
+	margin-left: 1rem;
+	float: left;
+}
+.theme{
+	font-size: 1.5rem;
+	float: left;
+	margin-top: 0.8rem;
+}
+.laiyuan{
+	font-size: 0.8rem;
+	margin-top: 2.8rem;
+	color: #AAAAAA;
+}
+.my_title{
+	width: 100%;
+	float: left;
+	margin-top: 5rem;
+	margin-bottom: 2rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.my_title img{
+	width: 30%;
+	height: 6rem;
+	float: left;
+	margin-top: 1rem;
+	margin-left: 1rem;
+}
+.my_introduction{
+	font-size: 0.9rem;
+	color: #929292;
+	float: left;
+	width: 70%;
+}
+.my_wo{
+	font-size: 2rem;
+	float: left;
+	width: 100%;
+	margin-bottom: 1rem;
+	margin-right: 4rem;
+}
+.my_neirong{
+	width: 90%;
+	margin-left: 1rem;
+	border-radius: 3rem;
+	float: left;
+}
+.zhuyao{
+	width: 100%;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+}
+.baike_title{
+	margin-top: 2rem;
+	margin-left: 2rem;
+	font-size: 2rem;
+	float: left;
+	width: 100%;
+}
+.baike_text{
+	margin-top: 1rem;
+	font-size: 1rem;
+	margin-left: 2rem;
+	margin-bottom: 1rem;
+	float: left;
+	width: 100%;
+}
+.baike_xiangmu{
+	width: 100%;
+	height: 100%;
+	display: inline-block;
+	float: left;
+	margin-top: 0.5rem;
+	background-color: #FFFFFF;
+}
+.baike_bisai
+{
+	font-size: 1.1rem;
+	border: #000000;
+	width: 55%;
+	float: left;
+	margin-left: 0.8rem;
+	margin-bottom: 1rem;
+	margin-top: 0.5rem;
+}
+.baike_jixiangwu{
+	width: 100%;
+	display: block;
+}
+.baike_jixiangwu img{
+	width: 50%;
+	float: left;
+}
+.baike_text1{
+	width: 50%;
+	float: left;
+	color: #000000;
+}
+.baike_text2{
+	width: 50%;
+	float: left;
+	color: #000000;
+	margin-top: 1.7rem;
+}
+.baike_text3{
+	width: 100%;
+	height: 200px;
+	float: left;
+}
+.baike_chakan
+{
+	float: left;
+	color: #CCCCCC;
+	width: 25%;
+	margin-top: 0.5rem;
+	margin-left: 2.7rem;
+	font-size: 0.9rem;
+}
+.baike_chakan a{
+	color: #CCCCCC;
+}
+.baike_bottom{
+	width: 100%;
+	float: left;
+	text-align: center;
+	color: #0000FF;
+	border: #0000FF;
+	margin-bottom: 6rem;
+}
+
+.sousuo{
+	width: 100%;
+	height: 4rem;
+	float: left;
+	text-align: center;
+	justify-content: center;
+	display: flex;
+	z-index: 2;
+	background-color: #FFFFFF;
+}
+.sousuo form{
+	 width: 100%;
+	 height: 2.5rem;
+	 background-color: #f7f7f7;
+	 border-radius: 2rem;
+}
+.sousuo select{
+	 width: 5%;
+	 height: 2.5rem;
+	 background-color: #f7f7f7;
+	 border-radius: 2rem;
+}
+.sousuo form input{
+	 width: 55%;
+	 border: 0;
+	 background-color: #f7f7f7;
+}
+.sousuo form button{
+	 width: 15%;
+	 height: 2rem;
+	 background-color: #f7f7f7;
+	 border: 0;
+}
+.sousuo button{
+	 width: 18%;
+	 height: 3rem;
+	 border: 0;
+}
+.xinwentou{
+	width: 100%;
+	float: left;
+	position: fixed;
+	background-color: #FFFFFF;
+	top: 0;
+}
+.jiantou{
+	width: 10%;
+	float: left;
+	font-size: 2rem;
+	border: 0;
+}
+.xinwentitle{
+	width: 80%;
+	float: left;
+	text-align: center;
+	margin-top: 0.5rem;
+	color: #0000FF;
+	background-color: #FFFFFF;
+}
+.xinwenneirong{
+	width: 100%;
+	height: 50px;
+	float: left;
+	bottom: 0;
+	position: fixed;
+	text-align: center;
+}
+.xinwenneirong p{
+	font-size: 1rem;
+}
+.xinwen_title{
+	width: 100%;
+	float: left;
+	margin-top: 3.5rem;
+	font-size: 1.2rem;
+	color: #000000;
+	white-space: pre-line;
+	word-wrap: break-word;
+}
+.xinwen_laiyuan{
+	width: 100%;
+	float: left;
+	margin-top: 1rem;
+	font-size: 1.1rem;
+	color: #E6E6E6;
+}
+.xinwen_neirong{
+	width: 100%;
+	float: left;
+	font-size: 1.5rem;
+	white-space: nowrap;
+	word-wrap: break-word;
+}
+.shoucangneirong{
+	width: 100%;
+	float: left;
+}
+.baikejiantou{
+	width: 10%;
+	border: 0;
+	float: left;
+	color: #000000;
+	margin-top: 0.4rem;
+	margin-left: 0.8rem;
+}
+.baiketitle{
+	width: 80%;
+	float: left;
+	margin-top: 1rem;
+	text-align: center;
+}
+.shoucangtitle{
+	width: 80%;
+	float: left;
+	text-align: center;
+	margin-top: 0.5rem;
+}
+.sudu{
+	width: 100%;
+	float: left;
+	text-align: center;
+}
+.baike_lianjie {
+	width: 25%;
+	float: left;
+	height: 5rem;
+	margin-left: 1.9rem;
+	margin-top: 1.5rem;
+}
+.baike_lianjie a{
+	color:#ff0000;
+}
+.baike_lianjie span{
+	font-size:3rem;
+}
+.baike_lianjie1 {
+	width: 25%;
+	display: inline-block;
+	height: 5rem;
+	margin-left: 0.5rem;
+	margin-top: 1rem;
+}
+.baike_lianjie1 img{
+	width: 7rem;
+	height: 6rem;
+}
+.baike_lianjie1 p{
+	width: 7rem;
+	height: 5rem;
+}
+.baike_lianjie2 {
+	width: 100%;
+	float: left;
+	height: 1rem;
+	margin-top: 1.6rem;
+}
+.baike_lianjie2 p{
+	color: #000000;
+	text-align: center;
+	font-size: 1.2rem;
+}
+.mui-table-view:after{ height:0}
+.mui-table-view:before{ height:0}
+.jieshao{
+	width: 100%;
+	float: left;
+	margin-top: 1.2rem;
+	color: #cacaca;
+}
+.wenzi{
+	width: 100%;
+	float: left;
+	margin-top: 1.2rem;
+	color: #d8d8d8;
+}
+.shezi{
+	width: 100%;
+	float: left;
+	margin-top: 1.2rem;
+	color: #d8d8d8;
+}
+.guize{
+	width: 100%;
+	float: left;
+	margin-top: 1.2rem;
+	color: #d8d8d8;
+}
+.xinshangdian{
+	width: 100%;
+	float: left;
+	margin-top: 1.2rem;
+	color: #d8d8d8;
+}
+.renwu{
+	width: 100%;
+	float: left;
+	margin-top: 1.2rem;
+	color: #d8d8d8;
+}
+.addt{
+	height: 100%;
+	width: 90%;
+	float: left;
+	margin-top: 3rem;
+	margin-left: 1.2rem;
+}
+.addt1{
+	height: 100%;
+	width: 100%;
+	float: left;
+	margin-top: 8.5rem;
+	z-index: -999;
+	margin-bottom: 3.125rem;
+	position: absolute;
+	overflow-y: auto;
+}
+.addt2{
+	height: 100%;
+	width: 100%;
+	float: left;
+	margin-top: 3.5rem;
+}
+.addt3{
+	height: 100%;
+	width: 100%;
+	float: left;
+	margin-top: 1rem;
+}
+.addt4{
+	height: 100%;
+	width: 100%;
+	float: left;
+	margin-top: 9.5rem;
+	z-index: -999;
+	position: absolute;
+	overflow-y: auto;
+	background-color: #FFFFFF;
+}
+.daohang{
+	position: fixed;
+	bottom: 0;
+	width: 100%;
+	height: 3.125rem;
+	background-color: #FFFFFF;
+}
+.daohang a{
+	position: relative;
+	display: block;
+	float: left;
+	line-height: 50px;
+    width: 33%;
+	height: 50px;
+	color: #848484;
+}
+.tab1{
+	color: #5500ff;
+}
+.swiper-container {
+    width: 100%;
+    height: auto;
+	background-color: #FFFFFF;
+	overflow: auto;
+}  
+.swiper-slide{
+	margin-bottom: 0;
+	width: 100%;
+	overflow: auto;
+}
+.swiper-wrapper{
+	height: 100%;
+}
+.swiper-pagination{
+	margin-bottom: 4.5rem;
+}
+.custom-pagination .nav-item.active {
+    color: #000080;
+	font-size: 1.2rem;
+}
+.center4{
+	width: 100%;
+	float: left;
+	top: 3.5rem;
+	text-align: center;
+	justify-content: center;
+	display: flex;
+	z-index: 2;
+	background-color: #FFFFFF;
+}
+.center4 a{
+	color: #000000;
+}
+.center5{
+	float: left;
+	position: flex;
+	top: 5rem;
+	width:100%;
+	text-align: center;
+	background-color: #ffffff;
+	z-index: 999;
+	overflow-y: scroll;
+	-webkit-overflow-scrolling: touch;
+}
+.center5 a{
+	color: #000000;
+}
+.mui-table-view-cell:after{height:0 !important}
+.take:hover{
+	background-color: #55ffff;
+}
+.mui-selected{
+	background-color: #55ffff;
+}
