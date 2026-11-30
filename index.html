@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+    <title></title>
+	<script src="js/iconfont.js"></script>
+	<script src="js/swiper-bundle.min.js"></script>
+	<script src="js/mui.js"></script>
+	<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+	<link href="css/mui.css" rel="stylesheet" />
+    <link href="css/mui.min.css" rel="stylesheet"/>
+	<link href="css/main.css" rel="stylesheet"/>
+	<link href="css/swiper-bundle.min.css" rel="stylesheet" />
+	<link href="css/iconfont.css" rel="stylesheet" />
+</head>
+<body>
+	<div class="mui-off-canvas-wrap mui-slide-in" style="width: 100%;height: 100%;clear: both;display: block;position: absolute;">
+	    <aside class="mui-off-canvas-left" id="offCanvasSide1" style="background: #fff;">
+			<img src="img/xueshan.gif" width="100%" height="200px"/>
+	        <ul class="mui-table-view">
+	            <li class="mui-table-view-cell">
+	                <a id="bisai" class="mui-navigate-right"><span class="iconfont">&#xe63a;</span>比赛项目</a>
+	            </li>
+	            <li class="mui-table-view-cell">
+	                <a id="changguan" class="mui-navigate-right"><span class="iconfont">&#xe617;</span>场馆介绍</a>
+	            </li>
+	            <li class="mui-table-view-cell">
+	                <a id="lishi" class="mui-navigate-right"><span class="iconfont">&#xe7d9;</span>冬奥历史</a>
+	            </li>
+				<li class="mui-table-view-cell">
+				    <a id="weiji" class="mui-navigate-right"><span class="iconfont">&#xe620;</span>危机案例</a>
+				</li>
+				<li class="mui-table-view-cell">
+				    <a id="fenxi" class="mui-navigate-right"><span class="mui-icon mui-icon-starhalf" style="border:0;"></span>统计分析</a>
+				</li>
+				<li class="mui-table-view-cell">
+				    <a id="athletes" class="mui-navigate-right"><span class="mui-icon mui-icon-person" style="border:0;"></span>运动员</a>
+				</li>
+				<li class="mui-table-view-cell">
+				    <a id="culture" class="mui-navigate-right"><span class="mui-icon mui-icon-person" style="border:0;"></span>中华文化库</a>
+				</li>
+	        </ul>
+	    </aside>
+	    <!-- 主页面容器 -->
+	    <div class="mui-inner-wrap" style="width: 100%;height: 100%;overflow: hidden;">   
+		   <div class="mui-content mui-scroll-wrapper" style="overflow: hidden;">
+		    <div class="mui-scroll" style="overflow: hidden;">
+	        <div class="container">
+	        	<div class="img1"><img src="./img/logo1.png"></img></div>
+	        	<div class="header"><form>
+	        	      <a href="tiaozhuan/sousuoxiangqing.html"><input type="text">
+	        		  <button class="mui-icon mui-icon-search"></button></a>
+	        		  </form></div>
+	        	<div class="img1"><img src="img/logo2.png"></img></div>
+	        </div>
+	        
+	        <div id="daohang" class="center3" style="position: fixed;width: 91%;">
+	        	<div style="margin-top: 1rem;">
+	        		<ul class="custom-pagination nav-list" style="width: 100%;">
+	        			<a class="nav-item">
+	        				焦点新闻
+	        			</a>
+	        	        <a class="nav-item">
+	        	            滑雪项目
+	        	        </a>
+	        	        <a class="nav-item">
+	        	            滑冰项目
+	        	        </a>
+						<a class="nav-item">
+						    冰上项目
+						</a>
+	        	        <a class="nav-item" style="margin-right: 1rem;">
+	        	            关于我们
+	        	        </a>
+	        		</ul>
+	        	</div>
+	        </div>
+	        <div id="kuozhan" style="position:fixed; z-index: 4; background-color: #FFFFFF;top: 6.9rem;right: 0;">
+	        	<a id="openPopover" href="#offCanvasSide1" style="color: #797979;">
+				<span class="iconfont" style="font-size: 2.6rem;background-color: #FFFFFF;">&#xe602;</span>
+				</a>
+	        </div>
+			<div class="swiper-container addt1" id="swiper1">
+			    <div class="swiper-wrapper" id="content">
+			        <div class="swiper-slide" id="content1" style="float: left;">
+						<div class="swiper-container" id="swiper2">
+						    <div class="swiper-wrapper">
+						        <div class="swiper-slide" id="img1"></div>
+						        <div class="swiper-slide" id="img2"></div>
+						        <div class="swiper-slide" id="img3"></div>
+						    </div>
+							<div class="swiper-pagination"></div>
+						</div>
+						<div id="refreshContainer1" class="mui-content list" style="overflow-y: auto;float: left;background-color: #FFFFFF;margin-bottom: 10rem;">
+							<ul class="mui-table-view mui-table-view-chevron" id="lianjie1" style="width: 100%;">
+							</ul>
+						</div>
+					</div>
+			        <div class="swiper-slide" id="content2" style="float: left;">
+						<div id="refreshContainer2" class="mui-content list" style="overflow-y: hidden;float: left;background-color: #FFFFFF;height: 17%;">
+							<ul class="mui-table-view mui-table-view-chevron" id="lianjie2" style="width: 100%;">
+							</ul>
+						</div>
+					</div>
+			        <div class="swiper-slide" id="content3" style="float: left;">
+						<div id="refreshContainer3" class="mui-content list" style="overflow-y: hidden;background-color: #FFFFFF;height: 100%;">
+							<ul class="mui-table-view mui-table-view-chevron" id="lianjie3" style="width: 100%;">
+							</ul>
+						</div>
+					</div>
+					<div class="swiper-slide" id="content4" style="float: left;">
+						<div id="refreshContainer4" class="mui-content list" style="overflow-y: hidden;float: left;background-color: #FFFFFF;height: 100%;">
+							<ul class="mui-table-view mui-table-view-chevron" id="lianjie4" style="width: 100%;">
+							</ul>
+						</div>
+					</div>
+					<div class="swiper-slide" id="content5">
+						<div class="mui-content guan">
+							<div class="write1">会徽</div>
+							<div class="img2"><img src="../img/logo.jpeg" ></div>
+							<div class="write">职责</div>
+							<div class="write">2015年12月15日，北京2022年冬奥会和冬残奥会组织委员会成立。
+							北京2022年冬奥会和冬残奥会组织委员会为独立事业法人，为承办冬奥会
+							和冬残奥会的组织机构。北京2022年冬奥会和冬残奥会执行委员会为组织委
+						    员会的执行机构。北京2022年冬奥会和冬残奥会组织委员会负责组织、协调
+							冬奥会和冬残奥会全部筹备和举办工作。</div>
+							<div class="write">组织架构</div>
+							<div class="img2"><img src="../img/zuzhi.png" ></div>
+							<div class="write">办公地址</div>
+							<div class="img3">
+							<img src="../img/dizhi1.jpg" >
+							<img src="../img/dizhi2.jpg"></div>
+							<div class="write2">
+						       <span>办公地址：北京市石景山区石景山路68号</span>
+							   <span>举报投诉邮箱：66681024@beijing2022.cn</span>
+						       <span>举报投诉电话：010-66681024</span></div>
+						</div>
+					</div>
+			    </div>
+			</div>
+			
+			<div class="container1">
+				<nav class="daohang">
+					<a id="shouye" href="index.html">
+						<span class="mui-icon mui-icon-home"></span>
+						<span class="mui-tab-label">首页</span>
+					</a>			
+					<a id="baike" href="javascript:load_home7();">
+						<span class="mui-icon mui-icon-chatboxes"></span>
+						<span class="mui-tab-label">百科</span>
+					</a>
+					<a id="wode" href="javascript:load_home8();">
+						<span class="mui-icon mui-icon-contact"></span>
+						<span class="mui-tab-label">我的</span>
+					</a>
+				</nav>
+			</div>
+			</div>
+			</div>
+			<div class="mui-off-canvas-backdrop"></div>
+	    </div>
+	</div>
+  <script type="text/javascript" charset="utf-8">
+  function scrollX (n){
+    let ele = $('.nav-item').eq(n),           // 当前操作元素
+      e_width = ele.outerWidth(),             // 元素占位宽度
+      ul = $('.nav-list'),                        // 父元素
+      w_width = ul.outerWidth(),              // 父元素宽度，即滚动的框的宽度
+      scroll_width = ul.scrollLeft()          // 滚动条卷去宽度
+    let _x = ele.position().left              // 相对父元素偏移量，需给父元素添加定位 position
+    // 尾部隐藏时，需滚动距离 = 当前操作元素在父元素中偏移量 + 元素占位宽度 - 父元素宽度 + 滚动条卷去宽度
+    let offset_left = _x + e_width - w_width + scroll_width
+    if( _x > w_width-e_width){
+      // 尾部被遮挡
+      ul.animate({scrollLeft: offset_left+20}, 200)
+    }else if( _x <0){
+      // 头部被遮挡时，比较简单，直接控制滚动条位置为 :
+      // 滚动条当前位置 - 操作元素在父元素中偏移量(此时为负)
+      ul.animate({scrollLeft: scroll_width + _x }, 200)
+    }
+  }
+   
+   document.getElementById('bisai').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'tiaozhuan/baikexiangqing.html?name=xiangmu1&bisai=1',
+       id:'xiangmu1',
+     });
+   });
+   document.getElementById('changguan').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'tiaozhuan/baikexiangqing.html?name=xiangmu2&changguan=niaochao',
+       id:'xiangmu1',
+     });
+   });
+   document.getElementById('lishi').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'tiaozhuan/baikexiangqing.html?name=xiangmu3',
+       id:'xiangmu1',
+     });
+   });
+   document.getElementById('weiji').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'baikexiangmu/weijichuli.html?shijian=1',
+       id:'xiangmu1',
+     });
+   });
+   document.getElementById('fenxi').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'baikexiangmu/tongjifenxi.html',
+       id:'xiangmu1',
+     });
+   });
+   document.getElementById('athletes').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'tiaozhuan/baikexiangqing.html?name=xiangmu9',
+       id:'xiangmu1',
+     });
+   });
+   document.getElementById('culture').addEventListener('tap', function() {
+     mui.openWindow({
+       url: 'culture/culture.html',
+       id:'xiangmu1',
+     });
+   });
+   
+   var firsts = null;
+    mui.back = function back() {
+    	//首次按键，提示‘再按一次退出应用’
+    	if (!firsts) {
+    		firsts = new Date().getTime();
+    		plus.nativeUI.toast('再按一次退出应用');
+    		setTimeout(function() {
+    			firsts = null;
+    		}, 2000);
+    	} else {
+    		if (new Date().getTime() - firsts < 1000) {
+    			plus.runtime.quit();
+    		}
+    	}
+    }
+   mui(".header").on("tap","a",function() {
+     mui.openWindow({
+       url: 'tiaozhuan/sousuoxiangqing.html',
+       id:'tiaozhuan/sousuoxiangqing.html'
+     });
+   });
+   
+   mui(".list").on("tap","a",function() {
+        id=$(this).find("input").val();
+        mui.openWindow({
+          url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+          id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+        });
+   });
+   
+   mui("#swiper2").on("tap","a",function() {
+        id=$(this).find("input").val();
+        mui.openWindow({
+          url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+          id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+        });
+   });
+
+   setTimeout(function(){
+		var mySwiper = new Swiper ('#swiper1', {
+		   direction: 'horizontal',
+			  on:{
+				  init: function(swiper){
+				        var H = $(".mui-content").eq(this.activeIndex).height();
+						$("#content1").css('height', H + 'px');
+						$("#content").css('height', H + 'px');
+				  },
+			      slideChange: function(){
+			        if(this.activeIndex==0)
+			        	scrollX(0);
+			        else if(this.activeIndex==1)
+			        	scrollX(1);
+			        else if(this.activeIndex==2)
+			        	scrollX(2);
+			        else if(this.activeIndex==3)
+			        	scrollX(3);
+			        else if(this.activeIndex==4)
+			        	scrollX(4);
+				    var H = $(".mui-content").eq(this.activeIndex).height();
+				    if(this.activeIndex==0)
+					{
+						$("#content1").css('height', H + 'px');
+						$("#content").css('height', H + 'px');
+					}
+					else if(this.activeIndex==1)
+					{
+						$("#content2").css('height', H + 'px');
+						$("#content").css('height', H + 'px');
+					}
+					else if(this.activeIndex==2)
+					{
+						$("#content3").css('height', H + 'px');
+						$("#content").css('height', H + 'px');
+					}
+					else if(this.activeIndex==3)
+					{
+						$("#content4").css('height', H + 'px');
+						$("#content").css('height', H + 'px');
+					}
+					else if(this.activeIndex==4)
+					{
+						$("#content5").css('height', 1100 + 'px');
+						$("#content").css('height', 1100 + 'px');
+					}
+			      }
+			 },
+			 pagination: {
+			     el: '.custom-pagination',
+				 clickable: true,
+				 dynamicBullets: true,
+				  dynamicMainBullets: 4,
+				  type: 'custom', 
+			    renderCustom: function (swiper, current, total) {
+			        $('.custom-pagination').children().eq(current - 1).addClass('active').siblings().removeClass('active');
+					$('.custom-pagination').on('click', 'a', function () {
+					     mySwiper.slideTo($(this).index(), 1000, false);
+					})
+			    }
+			  },
+		 });
+	},3000);
+
+    Date.prototype.Format = function (fmt) { // author: meizz
+        var o = {
+            "M+": this.getMonth() + 1, // 月份
+            "d+": this.getDate(), // 日
+            "h+": this.getHours(), // 小时
+            "m+": this.getMinutes(), // 分
+            "s+": this.getSeconds(), // 秒
+            "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+            "S": this.getMilliseconds() // 毫秒
+        };
+        if (/(y+)/.test(fmt))
+            fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+        for (var k in o)
+            if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+                return fmt;
+    }
+
+	 mui("#refreshContainer1").pullRefresh({
+	     up : {
+	           height:50,// 可选.默认50.触发上拉加载拖动距离
+	           auto:true,// 可选,默认false.自动上拉加载一次
+	           contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+	           contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+	           callback : function() {
+	               $.ajax({
+	                   url:"../shujuku/lianjie.php?type="+1,
+	                   dataType:"json",
+	                   async:true,
+	                   type:"get",//请求的方式
+	               	success:function(data){
+						  var score=[];
+						  for(var i=0;i<data.length;i++)
+						  {
+							  var READ_COUNT_K = 1;//一次浏览可以增加的得分
+							  var COLLECT_COUNT_K=3;//一次收藏可以增加的得分
+							  var SHARE_COUNT_K=4;//一次分享可以增加的得分
+						      var updateTime = data[i].pubtime;
+						      var readCount = data[i].trans_num;
+						      var presentDate = new Date().Format("yyyy-MM-dd hh:mm:ss");
+						      var startDate=Date.parse(updateTime.replace('/-/g','/'));  
+						      var endDate=Date.parse(presentDate.replace('/-/g','/')); 
+						      var diffDate=(endDate-startDate)+1*24*60*60*1000;
+						      var day=diffDate/(1*24*60*60*1000);
+						      var week = day/7;
+							  var month = week/4;
+							  var hour=(day*24);
+						      /**
+						      * HackerNews评分   
+						      * 分子  点击权重为1    
+						      * 点赞权重为3    
+						      * 分母为 距离发帖时间相差的时间+2的G次方
+						      */
+						      score[i] =((readCount *READ_COUNT_K)/Math.pow((week +2),1.5))*1000;
+						  }
+                          for(var j=0;j<data.length-1;j++)
+						  {
+							  for(var k=j+1;k<data.length;k++)
+							  {
+								  if(score[j]<score[k])
+								  {
+									  var temp=data[j];
+									  data[j]=data[k];
+									  data[k]=temp;
+									  var temp1=score[j];
+									  score[j]=score[k];
+									  score[k]=temp;
+								  }
+								  else if(score[j]==score[k])
+								  {
+									  if(data[j].pubtime<data[k].pubtime)
+									  {
+										var temp2=data[j];
+										data[j]=data[k];
+										data[k]=temp;
+									  }
+								  }
+							  }
+						  }
+	               		  mui("#refreshContainer1").pullRefresh().endPullupToRefresh(false);
+	               		  var table = document.getElementById('refreshContainer1').querySelector('.mui-table-view');
+	               		  var cells = document.getElementById('refreshContainer1').querySelectorAll('.table-cell');
+	               		  var newCount = cells.length>0?5:20;//首次加载20条，满屏
+	               		  for (var i = cells.length, len = i + newCount; i < len; i++) {
+	     					    if(data[i].pictures!=""||data[i].pictures!="[]")
+								{
+									var t=data[i].pictures;
+	     					        var p="";
+	     					        var flag=0;
+	     							for(var x=0;x<t.length;x++)
+	     					        {
+	     					    	      if(t[x]=='h')
+	     					    	      {
+	     					    		      for(var j=x;j<t.length;j++)
+	     					    		      {
+	     					    			       if(t[j]!='"'&&t[j]!='\'')
+	     					    				      p+=t[j];
+	     					    			       else
+	     					    			       {
+	     					    				      flag=1;
+	     					    				       break;
+	     					    			        }
+	     					    		       } 
+	     					    	      }
+	     					    	      if(flag)
+	     					    	         break;
+	     					        }
+									var li = document.createElement('li');
+	               		  		    li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+	               			        '<a class="item">'+
+	               			        '<div class="text">'+
+	               			        '<div class="title">'+data[i].title
+	               			        +'</div>'+
+	               			         '<div class="introduction">'+
+	               			        '<span>'+data[i].site+'</span>'+
+	               			        '<span style="margin-left: 1rem;">'+data[i].pubtime+
+	                                 '</span>'+
+	               			        '</div>'+
+	               			        '</div>'+
+	               			        '<img src="'+p+'" />'+
+	               			        '<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+	               			         +'</a>'+'</li>';
+	     						}
+	     						else
+	     						{
+	     							var li = document.createElement('li');
+	     							li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+	     							'<a href="" class="item">'+
+	     							'<div class="text">'+
+	     							'<div class="title">'+data[i].title
+	     							+'</div>'+
+	     							 '<div class="introduction">'+
+	     							'<span>'+data[i].site+'</span>'+
+	     							'<span style="margin-left: 1rem;">'+data[i].pubtime+
+	     							'</span>'+
+	     							'</div>'+
+	     							'</div>'+
+	     							'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+	     							 +'</a>'+'</li>';
+	     						}
+	               		  		table.appendChild(li);
+	               		 }
+	     				 if(data.length<=newCount)
+	     				    mui("#refreshContainer1").pullRefresh().endPullupToRefresh(true);
+						 var t=[],y=[],l=[];
+						 t[0]=data[4].pictures,y[0]=data[4].title,l[0]=data[4].gid;
+						 t[1]=data[6].pictures,y[1]=data[6].title,l[1]=data[6].gid;
+						 t[2]=data[15].pictures,y[2]=data[15].title,l[2]=data[15].gid;
+						 for (var k = 0; k < 3; k++) {
+						 		var z=t[k];
+						 		var p="";
+						 		var flag=0;
+						 		if(z!=""){
+						 			for(var x=0;x<z.length;x++)
+						 			{
+						 				if(z[x]=='h')
+						 				{
+						 					for(var j=x;j<z.length;j++)
+						 					 {
+						 						if(z[j]!='"'&&z[j]!='\'')
+						 							p+=z[j];
+						 						else
+						 						{
+						 							flag=1;
+						 							break;
+						 						}
+						 					 } 
+						 				}
+						 				if(flag)
+						 					break;
+						 			}
+						 		}
+						 		t[k]=p;
+						 }
+						 document.getElementById('img1').innerHTML='<a><input name="name" type="hidden" id="dd" value="'+l[0]+'">'+'<img width="100%" height="220px" src="'+t[0]+'"><div class="ziti"><span>'+y[0]+'</span></div></a>';
+						 document.getElementById('img2').innerHTML='<a><input name="name" type="hidden" id="dd" value="'+l[1]+'">'+'<img width="100%" height="220px" src="'+t[1]+'"><div class="ziti"><span>'+y[1]+'</span></div></a>';
+						 document.getElementById('img3').innerHTML='<a><input name="name" type="hidden" id="dd" value="'+l[2]+'">'+'<img width="100%" height="220px" src="'+t[2]+'"><div class="ziti"><span>'+y[2]+'</span></div></a>';
+						 var tabSwiper = new Swiper ('#swiper2', {
+						 		direction: 'horizontal', // 垂直切换选项
+						 		loop: true, // 循环模式选项
+						 		speed:300,
+						 		pagination: {
+						 			el: '.swiper-pagination',
+						 		},
+						 		autoplay : {
+						 			delay:5000,
+						 			disableOnInteraction: false,
+						 		}, 
+						 });
+						 if(newCount>20)
+						{
+							var mySwiper = new Swiper ('#swiper1', {
+									direction: 'horizontal',
+									on:{
+										init: function(swiper){
+											 	var H = $(".mui-content").eq(0).height();
+											 	$("#content1").css('height', H + 'px');
+											 	$("#content").css('height', H + 'px');
+											  },
+										slideChange: function(){
+											 	if(this.activeIndex==0)
+											 		scrollX(0);
+											 	else if(this.activeIndex==1)
+											 		scrollX(1);
+												else if(this.activeIndex==2)
+													scrollX(2);
+												else if(this.activeIndex==3)
+													scrollX(3);
+												else if(this.activeIndex==4)
+													scrollX(4);
+											 	var H = $(".mui-content").eq(this.activeIndex).height();
+											 	if(this.activeIndex==0)
+											 	{
+											 		$("#content1").css('height', H + 'px');
+											 		$("#content").css('height', H + 'px');
+											 	}
+											 	else if(this.activeIndex==1)
+											 	{
+											 		$("#content2").css('height', H + 'px');
+											 		$("#content").css('height', H + 'px');
+											 	}
+											 	else if(this.activeIndex==2)
+											 	{
+											 		$("#content3").css('height', H + 'px');
+											 		$("#content").css('height', H + 'px');
+											 	}
+											 	else if(this.activeIndex==3)
+											 	{
+											 		$("#content4").css('height', H + 'px');
+											 		$("#content").css('height', H + 'px');
+											 	}
+											 	else if(this.activeIndex==4)
+											 	{
+											 		$("#content5").css('height', 1100 + 'px');
+											 		$("#content").css('height', 1100 + 'px');
+											 	}
+											  }
+										},
+										pagination: {
+											el: '.custom-pagination',
+											clickable: true,
+											dynamicBullets: true,
+											dynamicMainBullets: 4,
+											type: 'custom', 
+											renderCustom: function (swiper, current, total) {
+											 	$('.custom-pagination').children().eq(current - 1).addClass('active').siblings().removeClass('active');
+											 	$('.custom-pagination').on('click', 'a', function () {
+											 		mySwiper.slideTo($(this).index(), 1000, false);
+											 	});
+											}
+										},
+							});
+						}				 
+	               	},
+	               	error:function(){}
+	               });
+	           } //必选，刷新函数，根据具体业务来编写，比如通过ajax从服务器获取新数据；
+	       },
+	       down: {
+	          height:100,// 可选.默认50.触发上拉加载拖动距离
+	          auto:false,// 可选,默认false.自动上拉加载一次
+	          contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+	          contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+	          callback: function(){
+	     	      setTimeout(function() {     //模拟请求时间 延迟1秒结束下拉刷新
+	     	            mui("#refreshContainer1").pullRefresh().endPulldownToRefresh();
+	     	        }, 100)
+	     	     }
+	     }
+	 });
+
+     mui("#refreshContainer2").pullRefresh({
+         up : {
+               height:50,// 可选.默认50.触发上拉加载拖动距离
+               auto:true,// 可选,默认false.自动上拉加载一次
+               contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+               contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+               callback : function() {
+                   $.ajax({
+                       url:"../shujuku/lianjie.php?type="+2,
+                       dataType:"json",
+                       async:true,
+                       type:"get",//请求的方式
+                   	success:function(data){
+                   		  mui("#refreshContainer2").pullRefresh().endPullupToRefresh(false);
+                   		  var table = document.getElementById('refreshContainer2').querySelector('.mui-table-view');
+                   		  var cells = document.getElementById('refreshContainer2').querySelectorAll('.table-cell');
+                   		  var newCount = cells.length>0?5:20;//首次加载20条，满屏
+                   		  for (var i = cells.length, len = i + newCount; i < len; i++) {
+         					    if(data[i].pictures!=""||data[i].pictures!="[]")
+         					    {
+         					    	var t=data[i].pictures;
+         					        var p="";
+         					        var flag=0;
+         					    	for(var x=0;x<t.length;x++)
+         					        {
+         					    	      if(t[x]=='h')
+         					    	      {
+         					    		      for(var j=x;j<t.length;j++)
+         					    		      {
+         					    			       if(t[j]!='"'&&t[j]!='\'')
+         					    				      p+=t[j];
+         					    			       else
+         					    			       {
+         					    				      flag=1;
+         					    				       break;
+         					    			        }
+         					    		       } 
+         					    	      }
+         					    	      if(flag)
+         					    	         break;
+         					        }
+         					    	var li = document.createElement('li');
+         					        li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+         					        '<a class="item">'+
+         					        '<div class="text">'+
+         					        '<div class="title">'+data[i].title
+         					        +'</div>'+
+         					         '<div class="introduction">'+
+         					        '<span>'+data[i].site+'</span>'+
+         					        '<span style="margin-left: 1rem;">'+data[i].pubtime+
+         					         '</span>'+
+         					        '</div>'+
+         					        '</div>'+
+         					        '<img src="'+p+'" />'+
+         					        '<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+         					         +'</a>'+'</li>';
+         					    }
+                   		  		else
+                   		  		{
+                   		  			var li = document.createElement('li');
+                   		  			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+                   		  			'<a href="" class="item">'+
+                   		  			'<div class="text">'+
+                   		  			'<div class="title">'+data[i].title
+                   		  			+'</div>'+
+                   		  			 '<div class="introduction">'+
+                   		  			'<span>'+data[i].site+'</span>'+
+                   		  			'<span style="margin-left: 1rem;">'+data[i].pubtime+
+                   		  			'</span>'+
+                   		  			'</div>'+
+                   		  			'</div>'+
+                   		  			'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+                   		  			 +'</a>'+'</li>';
+                   		  		}
+                   		  		table.appendChild(li);
+                   		 }
+         				 if(data.length<=newCount)
+         				    mui("#refreshContainer2").pullRefresh().endPullupToRefresh(true);
+						if(newCount>20)
+						{
+							var mySwiper = new Swiper ('#swiper1', {
+						    direction: 'horizontal',
+						 	  on:{
+						 		  init: function(swiper){
+						 		        var H = $(".mui-content").eq(1).height();
+						 				$("#content2").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 		  },
+						 	      slideChange: function(){
+						 	        if(this.activeIndex==0)
+						 	        	scrollX(0);
+						 	        else if(this.activeIndex==1)
+						 	        	scrollX(1);
+						 	        else if(this.activeIndex==2)
+						 	        	scrollX(2);
+						 	        else if(this.activeIndex==3)
+						 	        	scrollX(3);
+						 	        else if(this.activeIndex==4)
+						 	        	scrollX(4);
+						 		    var H = $(".mui-content").eq(this.activeIndex).height();
+						 		    if(this.activeIndex==0)
+						 			{
+						 				$("#content1").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==1)
+						 			{
+						 				$("#content2").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==2)
+						 			{
+						 				$("#content3").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==3)
+						 			{
+						 				$("#content4").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==4)
+						 			{
+						 				$("#content5").css('height', 1100 + 'px');
+						 				$("#content").css('height', 1100 + 'px');
+						 			}
+						 	      }
+						 	 },
+						 	 pagination: {
+						 	     el: '.custom-pagination',
+						 		 clickable: true,
+						 		 dynamicBullets: true,
+						 		  dynamicMainBullets: 4,
+						 		  type: 'custom', 
+						 	    renderCustom: function (swiper, current, total) {
+						 	        $('.custom-pagination').children().eq(current - 1).addClass('active').siblings().removeClass('active');
+						 			$('.custom-pagination').on('click', 'a', function () {
+						 			     mySwiper.slideTo($(this).index(), 1000, false);
+						 			})
+						 	    }
+						 	  },
+						  });
+						}
+                   	},
+                   	error:function(){}
+                   });
+               } //必选，刷新函数，根据具体业务来编写，比如通过ajax从服务器获取新数据；
+           },
+           down: {
+              height:50,// 可选.默认50.触发上拉加载拖动距离
+              auto:false,// 可选,默认false.自动上拉加载一次
+              contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+              contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+              callback: function(){
+         	      setTimeout(function() {     //模拟请求时间 延迟1秒结束下拉刷新
+         	            mui("#refreshContainer2").pullRefresh().endPulldownToRefresh();
+         	        }, 100)
+         	     }
+         }
+     });
+     
+	 mui("#refreshContainer3").pullRefresh({
+	     up : {
+	           height:50,// 可选.默认50.触发上拉加载拖动距离
+	           auto:true,// 可选,默认false.自动上拉加载一次
+	           contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+	           contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+	           callback : function() {
+	               $.ajax({
+	                   url:"../shujuku/lianjie.php?type="+3,
+	                   dataType:"json",
+	                   async:true,
+	                   type:"get",//请求的方式
+	               	success:function(data){
+	               		  mui("#refreshContainer3").pullRefresh().endPullupToRefresh(false);
+	               		  var table = document.getElementById('refreshContainer3').querySelector('.mui-table-view');
+	               		  var cells = document.getElementById('refreshContainer3').querySelectorAll('.table-cell');
+	               		  var newCount = cells.length>0?5:20;//首次加载20条，满屏
+	               		  for (var i = cells.length, len = i + newCount; i < len; i++) {
+	     					    if(data[i].pictures!=""||data[i].pictures!="[]")
+	     					    {
+	     					    	var t=data[i].pictures;
+	     					        var p="";
+	     					        var flag=0;
+	     					    	for(var x=0;x<t.length;x++)
+	     					        {
+	     					    	      if(t[x]=='h')
+	     					    	      {
+	     					    		      for(var j=x;j<t.length;j++)
+	     					    		      {
+	     					    			       if(t[j]!='"'&&t[j]!='\'')
+	     					    				      p+=t[j];
+	     					    			       else
+	     					    			       {
+	     					    				      flag=1;
+	     					    				       break;
+	     					    			        }
+	     					    		       } 
+	     					    	      }
+	     					    	      if(flag)
+	     					    	         break;
+	     					        }
+	     					    	var li = document.createElement('li');
+	     					        li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+	     					        '<a class="item">'+
+	     					        '<div class="text">'+
+	     					        '<div class="title">'+data[i].title
+	     					        +'</div>'+
+	     					         '<div class="introduction">'+
+	     					        '<span>'+data[i].site+'</span>'+
+	     					        '<span style="margin-left: 1rem;">'+data[i].pubtime+
+	     					         '</span>'+
+	     					        '</div>'+
+	     					        '</div>'+
+	     					        '<img src="'+p+'" />'+
+	     					        '<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+	     					         +'</a>'+'</li>';
+	     					    }
+	               		  		else
+	               		  		{
+	               		  			var li = document.createElement('li');
+	               		  			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+	               		  			'<a href="" class="item">'+
+	               		  			'<div class="text">'+
+	               		  			'<div class="title">'+data[i].title
+	               		  			+'</div>'+
+	               		  			 '<div class="introduction">'+
+	               		  			'<span>'+data[i].site+'</span>'+
+	               		  			'<span style="margin-left: 1rem;">'+data[i].pubtime+
+	               		  			'</span>'+
+	               		  			'</div>'+
+	               		  			'</div>'+
+	               		  			'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+	               		  			 +'</a>'+'</li>';
+	               		  		}
+	               		  		table.appendChild(li);
+	               		 }
+	     				 if(data.length<=newCount)
+	     				    mui("#refreshContainer3").pullRefresh().endPullupToRefresh(true);
+						if(newCount>20)
+						{
+							var mySwiper = new Swiper ('#swiper1', {
+						    direction: 'horizontal',
+						 	  on:{
+						 		  init: function(swiper){
+						 		        var H = $(".mui-content").eq(2).height();
+						 				$("#content3").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 		  },
+						 	      slideChange: function(){
+						 	        if(this.activeIndex==0)
+						 	        	scrollX(0);
+						 	        else if(this.activeIndex==1)
+						 	        	scrollX(1);
+						 	        else if(this.activeIndex==2)
+						 	        	scrollX(2);
+						 	        else if(this.activeIndex==3)
+						 	        	scrollX(3);
+						 	        else if(this.activeIndex==4)
+						 	        	scrollX(4);
+						 		    var H = $(".mui-content").eq(this.activeIndex).height();
+						 		    if(this.activeIndex==0)
+						 			{
+						 				$("#content1").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==1)
+						 			{
+						 				$("#content2").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==2)
+						 			{
+						 				$("#content3").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==3)
+						 			{
+						 				$("#content4").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==4)
+						 			{
+						 				$("#content5").css('height', 1100 + 'px');
+						 				$("#content").css('height', 1100 + 'px');
+						 			}
+						 	      }
+						 	 },
+						 	 pagination: {
+						 	     el: '.custom-pagination',
+						 		 clickable: true,
+						 		 dynamicBullets: true,
+						 		  dynamicMainBullets: 4,
+						 		  type: 'custom', 
+						 	    renderCustom: function (swiper, current, total) {
+						 	        $('.custom-pagination').children().eq(current - 1).addClass('active').siblings().removeClass('active');
+						 			$('.custom-pagination').on('click', 'a', function () {
+						 			     mySwiper.slideTo($(this).index(), 1000, false);
+						 			})
+						 	    }
+						 	  },
+						  });
+						} 
+	               	},
+	               	error:function(){}
+	               });
+	           } //必选，刷新函数，根据具体业务来编写，比如通过ajax从服务器获取新数据；
+	       },
+	       down: {
+	          height:50,// 可选.默认50.触发上拉加载拖动距离
+	          auto:false,// 可选,默认false.自动上拉加载一次
+	          contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+	          contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+	          callback: function(){
+	     	      setTimeout(function() {     //模拟请求时间 延迟1秒结束下拉刷新
+	     	            mui("#refreshContainer3").pullRefresh().endPulldownToRefresh();
+	     	        }, 100)
+	     	     }
+	     }
+	 });
+
+     mui("#refreshContainer4").pullRefresh({
+         up : {
+               height:30,// 可选.默认50.触发上拉加载拖动距离
+               auto:true,// 可选,默认false.自动上拉加载一次
+               contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+               contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+               callback : function() {
+                   $.ajax({
+                       url:"../shujuku/lianjie.php?type="+4,
+                       dataType:"json",
+                       async:true,
+                       type:"get",//请求的方式
+                   	success:function(data){
+                   		  mui("#refreshContainer4").pullRefresh().endPullupToRefresh(false);
+                   		  var table = document.getElementById('refreshContainer4').querySelector('.mui-table-view');
+                   		  var cells = document.getElementById('refreshContainer4').querySelectorAll('.table-cell');
+                   		  var newCount = cells.length>0?5:20;//首次加载20条，满屏
+                   		  for (var i = cells.length, len = i + newCount; i < len; i++) {
+         					   if(data[i].pictures!=""||data[i].pictures!="[]"||data[i].pictures!="[\"\"]")
+         					   {
+         					   	   var t=data[i].pictures;
+         					       var p="";
+         					       var flag=0;
+         					   	   for(var x=0;x<t.length;x++)
+         					       {
+         					   	      if(t[x]=='h')
+         					   	      {
+         					   		      for(var j=x;j<t.length;j++)
+         					   		      {
+         					   			       if(t[j]!='"'&&t[j]!='\'')
+         					   				      p+=t[j];
+         					   			       else
+         					   			       {
+         					   				      flag=1;
+         					   				       break;
+         					   			        }
+         					   		       } 
+         					   	      }
+         					   	      if(flag)
+         					   	         break;
+         					       }
+         					   	var li = document.createElement('li');
+         					       li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+         					       '<a class="item">'+
+         					       '<div class="text">'+
+         					       '<div class="title">'+data[i].title
+         					       +'</div>'+
+         					        '<div class="introduction">'+
+         					       '<span>'+data[i].site+'</span>'+
+         					       '<span style="margin-left: 1rem;">'+data[i].pubtime+
+         					        '</span>'+
+         					       '</div>'+
+         					       '</div>'+
+         					       '<img src="'+p+'" />'+
+         					       '<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+         					        +'</a>'+'</li>';
+         					   }
+                   		  		else
+                   		  		{
+                   		  			var li = document.createElement('li');
+                   		  			li.innerHTML = '<li class="table-cell" style="width:90%;margin-left: 5%;">'+
+                   		  			'<a href="" class="item">'+
+                   		  			'<div class="text">'+
+                   		  			'<div class="title">'+data[i].title
+                   		  			+'</div>'+
+                   		  			 '<div class="introduction">'+
+                   		  			'<span>'+data[i].site+'</span>'+
+                   		  			'<span style="margin-left: 1rem;">'+data[i].pubtime+
+                   		  			'</span>'+
+                   		  			'</div>'+
+                   		  			'</div>'+
+                   		  			'<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+                   		  			 +'</a>'+'</li>';
+                   		  		}
+                   		  		table.appendChild(li);
+                   		 }
+         				 if(data.length<=newCount)
+         				    mui("#refreshContainer4").pullRefresh().endPullupToRefresh(true);
+						if(newCount>20)
+						{
+							var mySwiper = new Swiper ('#swiper1', {
+						    direction: 'horizontal',
+						 	  on:{
+						 		  init: function(swiper){
+						 		        var H = $(".mui-content").eq(3).height();
+						 				$("#content4").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 		  },
+						 	      slideChange: function(){
+						 	        if(this.activeIndex==0)
+						 	        	scrollX(0);
+						 	        else if(this.activeIndex==1)
+						 	        	scrollX(1);
+						 	        else if(this.activeIndex==2)
+						 	        	scrollX(2);
+						 	        else if(this.activeIndex==3)
+						 	        	scrollX(3);
+						 	        else if(this.activeIndex==4)
+						 	        	scrollX(4);
+						 		    var H = $(".mui-content").eq(this.activeIndex).height();
+						 		    if(this.activeIndex==0)
+						 			{
+						 				$("#content1").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==1)
+						 			{
+						 				$("#content2").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==2)
+						 			{
+						 				$("#content3").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==3)
+						 			{
+						 				$("#content4").css('height', H + 'px');
+						 				$("#content").css('height', H + 'px');
+						 			}
+						 			else if(this.activeIndex==4)
+						 			{
+						 				$("#content5").css('height', 1100 + 'px');
+						 				$("#content").css('height', 1100 + 'px');
+						 			}
+						 	      }
+						 	 },
+						 	 pagination: {
+						 	     el: '.custom-pagination',
+						 		 clickable: true,
+						 		 dynamicBullets: true,
+						 		  dynamicMainBullets: 4,
+						 		  type: 'custom', 
+						 	    renderCustom: function (swiper, current, total) {
+						 	        $('.custom-pagination').children().eq(current - 1).addClass('active').siblings().removeClass('active');
+						 			$('.custom-pagination').on('click', 'a', function () {
+						 			     mySwiper.slideTo($(this).index(), 1000, false);
+						 			})
+						 	    }
+						 	  },
+						  });
+						}
+                   	},
+                   	error:function(){}
+                   });
+               } //必选，刷新函数，根据具体业务来编写，比如通过ajax从服务器获取新数据；
+           },
+           down: {
+              height:30,// 可选.默认50.触发上拉加载拖动距离
+              auto:false,// 可选,默认false.自动上拉加载一次
+              contentrefresh : "正在加载...",// 可选，正在加载状态时，上拉加载控件上显示的标题内容
+              contentnomore:'没有更多数据了',// 可选，请求完毕若没有更多数据时显示的提醒内容；
+              callback: function(){
+         	      setTimeout(function() {     //模拟请求时间 延迟1秒结束下拉刷新
+         	            mui("#refreshContainer4").pullRefresh().endPulldownToRefresh();
+         	        }, 100)
+         	     }
+         }
+     });
+	 
+	function load_home7() {
+		$("#content").css('height', 100 + '%');
+		document.getElementById("content").innerHTML = 
+		'<object type="text/html" data="daohang/baike.html" width="100%" height="600px"></object>';
+		document.getElementById("daohang").style.display = "none";
+		document.getElementById("kuozhan").style.display = "none";
+		var www=document.getElementById("swiper1");
+		www.style.marginTop="6rem";
+	}
+	function load_home8() {
+		$("#content").css('height', 521 + 'px');
+		document.getElementById("content").innerHTML = 
+		'<object type="text/html" data="daohang/my.html" width="100%" height="600px"></object>';
+		document.getElementById("daohang").style.display = "none";
+		document.getElementById("kuozhan").style.display = "none";
+		var www=document.getElementById("swiper1");
+		www.style.marginTop="6rem";
+	}
+  </script>
+</body>
+</html>
