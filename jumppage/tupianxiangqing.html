@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet"/>
+		<link href="../css/main.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #000000;">
+		<div style="width: 100%; height: 100%;">
+			<div class="tupianjiantou">
+				<button style="background-color: #000000; border: 0; color: #FFFFFF;" type="button" class="mui-icon mui-icon-arrowleft"></button>
+			</div>
+			<div class="tupianimg">
+				<img /></div>
+				<p>hhh</p>
+				<p>1/78</p>
+			<div class="tupianbottom">
+				<button id="dian" onclick="doChange1()" class="mui-icon mui-icon-checkmarkempty"><p>点赞</p></button>
+				<button id="share" onclick="showHint()" class="mui-icon mui-icon-redo"><p>分享</p></button>
+				<button id="but" onclick="doChange()" class="mui-icon mui-icon-star"><p>收藏</p></button>
+			</div>
+			<div id="sheet1" class="mui-popover mui-popover-bottom mui-popover-action ">
+			    <ul class="mui-table-view">
+			      <li class="mui-table-view-cell">
+			        <a href="#">菜单1</a>
+			      </li>
+			      <li class="mui-table-view-cell">
+			        <a href="#">菜单2</a>
+			      </li>
+			    </ul>
+			    <ul class="mui-table-view">
+			      <li class="mui-table-view-cell">
+			        <a href="#sheet1"><b>取消</b></a>
+			      </li>
+			    </ul>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			function showHint() {
+				mui("#sheet1").popover("toggle");
+			}
+			function doChange() {
+				e = document.getElementById('but');
+				if (e.innerHTML == '<p>'+'收藏'+'</p>') 
+				{
+					e.innerHTML = '<p style="color:#EC971F">'+'已收藏'+'</p>';
+				    e.style.color='#EC971F';
+				}
+				else 
+				{
+					e.innerHTML = '<p>'+'收藏'+'</p>';
+					e.style.color='#8f8f94';
+				}  
+			}
+			function doChange1() {
+				e = document.getElementById('dian');
+				if (e.innerHTML == '<p>'+'点赞'+'</p>') 
+				{
+					e.innerHTML = '<p style="color:#ff0000">'+'已点赞'+'</p>';
+				    e.style.color='#ff0000';
+				}
+				else 
+				{
+					e.innerHTML = '<p>'+'点赞'+'</p>';
+					e.style.color='#8f8f94';
+				}  
+			}
+			mui(".tupianjiantou").on("tap","button",function() {
+			    plus.webview.currentWebview().close();
+			});
+		</script>
+		
+</html>

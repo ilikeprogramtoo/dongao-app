@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div style="position: fixed;width: 100%;">
+				<button class="mui-icon mui-icon-arrowleft baikejiantou" type="button" onclick="javascript:window.history.go(-1);return false;"></button>
+				<div class="baiketitle"><b>冬奥百科</b></div>
+			</div>
+			<div style="z-index: 1;margin-top: 3rem;position: fixed;" class="center1">
+			    <div class="nav-list3">
+			        <a id="xiangmu1"  href="javascript:load_home();" class="nav-item">
+			            比赛项目
+			        </a>
+			        <a id="xiangmu2"  href="javascript:load_home1();" class="nav-item">
+			            场馆介绍
+			        </a>
+			        <a id="xiangmu3" href="javascript:load_home2();" class="nav-item">
+			            冬奥历史
+			        </a>
+					<a id="xiangmu9" href="javascript:load_home5();" class="nav-item">
+					    运动员
+					</a>
+			    </div>
+			</div>		
+			<div id="content" class="addt1" style="width: 100%;margin-top: 5.4rem;position: fixed;"></div>	
+		</div>
+	</body>
+       <script src="../js/mui.js"></script>
+	   <script src="../js/mui.min.js"></script>
+	   <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			
+            function GetRequest2(key)
+             {
+                var url = location.search;  
+                var theRequest = new Object();
+                if (url.indexOf("?") != -1) 
+                {
+                    var str = url.substr(1);
+                    strs = str.split("&");
+                    for (var i = 0; i < strs.length; i++) 
+                    {
+                        theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+                    }
+                }
+                var value = theRequest[key];
+                return value;
+             }
+            var name=GetRequest2('name');
+			var bisai=GetRequest2('bisai');
+			var changguan=GetRequest2('changguan');
+			var shijian=GetRequest2('shijian');
+			var str='../baikexiangmu/bisaixiangmu.html?bisai='+bisai;
+			var str1='../baikexiangmu/changguanjieshao.html?changguan='+changguan;
+			var str2='../baikexiangmu/weijichuli.html?shijian='+shijian;
+			if(name=='xiangmu1'||name=='xiangmu6')
+			{
+				document.getElementById("content").innerHTML =
+			   '<object type="text/html" data="'+str+'" width="100%" height="600px"></object>';
+			   document.getElementById('xiangmu1').style.color="#5500ff";
+			}
+			else if(name=='xiangmu2'||name=='xiangmu7')
+			{
+				document.getElementById("content").innerHTML =
+			   '<object type="text/html" data="'+str1+'" width="100%" height="600px"></object>';
+			    document.getElementById('xiangmu2').style.color="#5500ff";
+			}
+			else if(name=='xiangmu3'||name=='xiangmu8')
+			{
+				document.getElementById("content").innerHTML =
+			   '<object type="text/html" data="../baikexiangmu/dongaolishi.html" width="100%" height="600px"></object>';
+			    document.getElementById('xiangmu3').style.color="#5500ff";
+			}
+			else if(name=='xiangmu9')
+			{
+				document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../baikexiangmu/Athletes.html" width="100%" height="600px"></object>';
+				document.getElementById('xiangmu9').style.color="#5500ff";
+			}
+
+			function load_home() {
+			   document.getElementById("content").innerHTML = 
+			  '<object type="text/html" data="../baikexiangmu/bisaixiangmu.html?bisai=1" width="100%" height="600px"></object>';
+			  if(name=='xiangmu2')
+			     document.getElementById('xiangmu2').style.color="#9c9c9c";
+			  else if(name=='xiangmu3')
+			     document.getElementById('xiangmu3').style.color="#9c9c9c";
+			  else if(name=='xiangmu9')
+			     document.getElementById('xiangmu9').style.color="#9c9c9c";
+			  document.getElementById('xiangmu1').style.color="#5500FF";
+			  name='xiangmu1';
+            }
+			function load_home1() {
+			    document.getElementById("content").innerHTML = 
+			   '<object type="text/html" data="../baikexiangmu/changguanjieshao.html?changguan=niaochao" width="100%" height="600px"></object>';
+			   	if(name=='xiangmu1')
+			   	   document.getElementById('xiangmu1').style.color="#9c9c9c";
+			   	else if(name=='xiangmu3')
+			   	   document.getElementById('xiangmu3').style.color="#9c9c9c";
+				else if(name=='xiangmu9')
+				   document.getElementById('xiangmu9').style.color="#9c9c9c";
+			   	document.getElementById('xiangmu2').style.color="#5500FF";
+			   	name='xiangmu2';
+			}
+			function load_home2() {
+			     document.getElementById("content").innerHTML = 
+			    '<object type="text/html" data="../baikexiangmu/dongaolishi.html?lishi=22" width="100%" height="600px"></object>';
+				if(name=='xiangmu1')
+				   document.getElementById('xiangmu1').style.color="#9c9c9c";
+				else if(name=='xiangmu2')
+				   document.getElementById('xiangmu2').style.color="#9c9c9c";
+				else if(name=='xiangmu9')
+				   document.getElementById('xiangmu9').style.color="#9c9c9c";
+				document.getElementById('xiangmu3').style.color="#5500FF";
+				name='xiangmu3';
+			}
+			 function load_home5() {
+			 	  document.getElementById("content").innerHTML = 
+			 	  '<object type="text/html" data="../baikexiangmu/Athletes.html" width="100%" height="600px"></object>';
+			 	  if(name=='xiangmu1')
+			 	     document.getElementById('xiangmu1').style.color="#9c9c9c";
+			 	  else if(name=='xiangmu2')
+			 	     document.getElementById('xiangmu2').style.color="#9c9c9c";
+			 	  else if(name=='xiangmu3')
+			 	     document.getElementById('xiangmu3').style.color="#9c9c9c";
+			 	  document.getElementById('xiangmu9').style.color="#5500FF";
+			 	  name='xiangmu9';
+			  }
+		</script>
+</html>

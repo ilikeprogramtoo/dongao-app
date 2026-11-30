@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div class="sudu"></div>
+			<div style="overflow: auto;">
+				<div>
+					<b id="title" style="margin-left: 1.2rem;"></b>
+				</div>
+				<div id="jieshao" class="jieshao"></div>
+				<div id="wenzi"></div>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			function GetRequest2(key)
+			 {
+			    var url = location.search;  
+			    var theRequest = new Object();
+			    if (url.indexOf("?") != -1) 
+			    {
+			        var str = url.substr(1);
+			        strs = str.split("&");
+			        for (var i = 0; i < strs.length; i++) 
+			        {
+			            theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+			        }
+			    }
+			    var value = theRequest[key];
+			    return value;
+			 }
+			var name=GetRequest2('lishi');
+			var id;
+			if (name == 22)
+				id='24届';
+			else if (name == 18) 
+				id='23届';
+			else if (name == 14) 
+				id='22届';
+			else if (name == 10) 
+				id='21届';
+			else if (name == 06)
+				id='20届';
+			else if (name == 02)
+				id='19届';
+			else if (name == 98)
+				id='18届';
+			else if (name == 94)
+				id='17届';
+			else if (name == 92)
+				id='16届';
+			else if (name == 88)
+				id='15届';
+			else if (name == 84)
+				id='14届';
+			else if (name == 80)
+				id='13届';
+			else if (name == 76)
+				id='12届';
+			else if (name == 72)
+				id='11届';
+			else if (name == 68)
+				id='10届';	
+			else if (name == 64)
+				id='9届';
+			else if (name == 60)
+				id='8届';
+			else if (name == 56)
+				id='7届';
+			else if (name == 52)
+				id='6届';	
+			else if (name == 48)
+				id='5届';
+			else if (name == 36)
+				id='4届';
+			else if (name == 32)
+				id='3届';
+			else if (name == 28)
+				id='2届';
+			else if (name == 24)
+				id='1届';	
+			$.ajax({
+			    url:"../shujuku/dongaolishifangwen.php?id="+id,
+			    dataType:"json",
+			    async:true,
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" )
+					  	alert('无相关信息');
+					  else
+					  {
+						document.getElementById('title').innerHTML='<img src="../shujuku/img.php?id='+id+'" width="90%" height="50%" />'
+						+'<p>'+data[0].冬奥会届数+'</p>';
+						document.getElementById('jieshao').innerHTML='<p>'+'举办时间：'+data[0].举办时间+'&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp'+
+						'结束时间：'+data[0].结束时间+'</p>'+'<p>'+'举办国家：'+data[0].举办国家+'&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp'+
+						'举办城市：'+data[0].举办城市+'</p>'+'<p>'+'参赛国数：'+data[0].参赛国数+'&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp'+
+						'参赛人数：'+data[0].参赛人数+'</p>'+'<p>'+'开设项目数：'+data[0].开设项目数+'</p>';
+						document.getElementById('wenzi').innerHTML='<p><b>'+'场馆'+'</b></p>'+'<p>'+data[0].场馆+'</p>'+
+						'<p><b>'+'吉祥物文字'+'</b></p>'+'<img src="../shujuku/img1.php?id='+id+'" width="90%" height="50%"/ >'
+						+'<p>'+data[0].吉祥物文字+'</p>'+'<p><b>'+'会徽文字'+'</b></p>'+'<p>'+data[0].会徽文字+'</p>'+
+						'<p><b>'+'奖牌榜'+'</b></p>'+'<img src="../shujuku/img2.php?id='+id+'" width="90%" height="50%">';
+					  }
+				},
+				error:function(){}
+			});
+		</script>
+</html>

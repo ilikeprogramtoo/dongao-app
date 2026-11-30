@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div id="sudu" style="width: 90%;margin-left: 0.8rem;">
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			function GetRequest2(key)
+			 {
+			    var url = location.search;  
+			    var theRequest = new Object();
+			    if (url.indexOf("?") != -1) 
+			    {
+			        var str = url.substr(1);
+			        strs = str.split("&");
+			        for (var i = 0; i < strs.length; i++) 
+			        {
+			            theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+			        }
+			    }
+			    var value = theRequest[key];
+			    return value;
+			 }
+			var name=GetRequest2('shijian'),temp;
+			if(name==1)
+			  temp='文化事件';
+			else if(name==2)
+			  temp='气象灾害事件';
+			else if(name==3)
+			  temp='基础设施事件';	
+			else if(name==4)
+			  temp='赛事事件';	
+			else if(name==5)
+			  temp='战争事件';	
+			else if(name==6)
+			  temp='政治事件';	
+			else if(name==7)
+			  temp='安全事件';	
+			else if(name==8)
+			  temp='兴奋剂事件';	
+			else if(name==9)
+			  temp='网络安全事件';	
+			else if(name==10)
+			  temp='网络舆论事件';	
+			else if(name==11)
+			  temp='种族歧视事件';	
+			else if(name==12)
+			  temp='经济事件';	
+			$.ajax({
+			    url:"../shujuku/weijichuli.php?id="+temp,
+			    dataType:"json",
+			    async:true,
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" )
+					  	alert('查询不到该数据');
+					  else
+					  {
+						for(var i=0;i<data.length;i++)
+						{
+							var t,p,l,o,j;
+							if(data[i].奥运会届数==null)
+							  t='暂无';
+							else
+							  t=data[i].奥运会届数;
+							if(data[i].奥运会举办国==null)
+							  p='暂无';
+							else
+							  p=data[i].奥运会举办国;
+							if(data[i].奥运会名称==null)
+							  l='暂无';
+							else
+							  l=data[i].奥运会名称;
+							if(data[i].事件名称==null)
+							  o='暂无';
+							else
+							  o=data[i].事件名称;
+							if(data[i].事件相关图片==null)
+							  j='暂无';
+							else
+							  j=data[i].事件相关图片;
+							document.getElementById('sudu').innerHTML+=
+							'<div><b id="title" style="margin-left: 1.2rem;"><p>'+
+							'奥运会届数：'+t+'&nbsp&nbsp&nbsp&nbsp&nbsp'+'奥运会类型：'+data[i].奥运会类型+'</p></b></div>'+
+				            '<div id="jieshao" class="jieshao"><p>奥运会举办国：'+
+							p+'&nbsp&nbsp&nbsp&nbsp&nbsp奥运会名称：'+l
+							+'</p><p>发生时间：'+data[i].奥运会年份+'</p></div>'+'<p>事件名称：'+o+'</p>'+
+				            '<div id="wenzi"><p>'+data[i].事件描述+'</p>'+'<img width="100%" height="300rem" src="'+j+'">'+'</div>';
+						}
+					  }
+				},
+				error:function(){}
+			});
+		</script>
+</html>

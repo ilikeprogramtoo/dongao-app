@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width:100%; height: 100%;">
+			<div class="sudu"></div>
+			<div>
+				<div><b id="title" style="margin-left: 1.2rem;"></b><span id="leibie" style="margin-left: 2rem;"></span></div>
+				<div id="jieshao" class="jieshao"></div>
+				<div id="wenzi"></div>
+			</div>
+			<div>
+				<div id="shezhi"></div>
+				<div id="xiaoxiangmu"></div>
+				<div id="guize"></div>
+			</div>
+			<div id="img1"></div>
+			<div id="xinshangdian"></div>
+			<div id="jiangpai"></div>
+			<div id="renwu"></div>
+			<div id="tuijian">
+				<b>相关推荐</b>
+				<ul class="mui-table-view mui-table-view-chevron" id="lianjie" style="width: 100%;height: 100%;">
+				</ul>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+        <script src="../js/mui.min.js"></script>
+		 <script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			var temp;
+			function GetRequest2(key)
+			 {
+			    var url = location.search;  
+			    var theRequest = new Object();
+			    if (url.indexOf("?") != -1) 
+			    {
+			        var str = url.substr(1);
+			        strs = str.split("&");
+			        for (var i = 0; i < strs.length; i++) 
+			        {
+			            theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+			        }
+			    }
+			    var value = theRequest[key];
+			    return value;
+			 }
+			var name=GetRequest2('bisai');
+			$.ajax({
+			    url:"../shujuku/bisaixiangmu.php?id="+name,
+			    dataType:"json",
+			    async:true,
+			   /* data:{
+						  "action":"ajax",
+						  "num":55
+						  },*/
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" ||data==null||data==undefined){
+					  	alert('该新闻不存在');
+					  }else
+					  {
+						var t = data[0].项目设置;
+						t=t.replaceAll('\n',"<br />");
+						var p = data[0].冬奥人物故事;
+						p=p.replaceAll('\n',"<br />");
+						temp=data[0].项目名;
+						document.getElementById('title').innerHTML=data[0].项目名;
+						document.getElementById('leibie').innerHTML=data[0].类别;
+					  	document.getElementById('jieshao').innerHTML='<p><b>'+'定义'+'</b></p>'+'<p>'+'&nbsp;&nbsp;'+data[0].定义+'</p>'+'<p><b>'+'起源'+'</b></p>'+'<p>'+data[0].起源与历史+'</p>';
+						document.getElementById('wenzi').innerHTML='<p><b>'+'比赛场地文字'+'</b></p>'+'<p>'+'&nbsp;&nbsp;'+data[0].比赛场地文字+'</p>'
+						+'<img src="../shujuku/img3.php?id='+name+'" width="90%" height="50%"/>'
+						+'<p><b>'+'比赛装备文字'+'</b></p>'+'<p>'+'&nbsp;&nbsp;'+data[0].运动装备文字+'</p>'+'<img src="../shujuku/img4.php?id='+name+'" width="90%" height="50%"/>';
+					  	document.getElementById('shezhi').innerHTML='<p><b>'+'项目设置'+'</b></p>'+'<p>'+t+'</p>';
+						for(var i=0;i<data.length;i++)
+						   document.getElementById('xiaoxiangmu').innerHTML+='<p>'+data[i].小项目名+'</p>';
+					  	document.getElementById('guize').innerHTML='<p><b>'+'项目规则'+'</b></p>'+'<p>'+'&nbsp;&nbsp;'+data[0].比赛规则+'</p>'+'<img src="../shujuku/img5.php?id='+name+'" width="90%" height="50%"/>';
+						document.getElementById('xinshangdian').innerHTML='<p><b>'+'欣赏点'+'</b></p>'+'<p>'+'&nbsp;&nbsp;'+data[0].欣赏点+'</p>';
+						document.getElementById('renwu').innerHTML='<p><b>'+'冬奥人物历史'+'</b></p>'+'<p>'+'&nbsp;&nbsp;'+p+'</p>';
+					  }
+				},
+				error:function(){}
+			});
+			$.ajax({
+			    url:"../shujuku/recommend.php?id="+temp,
+			    dataType:"json",
+			    async:true,
+			   /* data:{
+						  "action":"ajax",
+						  "num":55
+						  },*/
+			    type:"get",//请求的方式
+				success:function(data){
+					  if(data == "" ){
+					  	document.getElementById('tuijian').style.display='none';
+					  }else
+					  {
+						var table = document.body.querySelector('.mui-table-view');
+						var cells = document.body.querySelectorAll('.mui-table-view-cell');
+						for (var i = 0;i < 5; i++) {
+							var t=data[i].pictures;
+							var p="";
+							var flag=0;
+							if(t!=""){
+								for(var x=0;x<t.length;x++)
+							    {
+								      if(t[x]=='h')
+								      {
+									      for(var j=x;j<t.length;j++)
+									      {
+										       if(t[j]!='"'&&t[j]!='\'')
+											      p+=t[j];
+										       else
+										       {
+											      flag=1;
+											       break;
+										        }
+									       } 
+								      }
+								      if(flag)
+								         break;
+							    }
+							}
+							var li = document.createElement('li');
+							li.innerHTML = '<li class="mui-table-view-cell">'+
+								            '<a href="" class="item">'+
+								             '<div class="text">'+
+								             '<div class="title">'+data[i].title
+								             +'</div>'+
+								             '<div class="introduction">'+
+								             '<span>'+data[i].site+'</span>'+
+								             '<span style="margin-left: 1rem;">'+data[i].pubtime+'</span>'+
+								             '</div>'+
+								             '</div>'+
+								             '<img src="'+p+'" />'+
+								             '<input name="name" type="hidden" id="dd" value="'+data[i].gid+'">'
+								              +'</a>'+'</li>';
+							table.appendChild(li);
+						 }
+					  }
+				},
+			  error:function(){}
+			});
+			mui(".mui-table-view").on("tap","a",function() {
+			     id=$(this).find("input").val();
+			     mui.openWindow({
+			       url: '../tiaozhuan/xinwenxiangqing.html?id='+id,
+			       id:'../tiaozhuan/xinwenxiangqing.html?id='+id
+			     });
+			});
+		</script>
+</html>

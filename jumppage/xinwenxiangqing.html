@@ -1,0 +1,237 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet"/>
+		<link href="../css/iconfont.css" rel="stylesheet" />
+		<link href="../css/demo.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div class="xinwentou">
+				<button class="mui-icon mui-icon-arrowleft jiantou" type="button" onclick="javascript:window.history.go(-1);return false;"></button>
+				<div class="xinwentitle"><b>BEIJING 2022</b></div>
+			</div>
+			 <div id="zhuti" style="width: 90%;float: left;padding-bottom: 50px;margin-left: 1rem;">
+				 <div>
+					 <span id="title"></span>
+					 <span id="introduction" class="xinwen_laiyuan"></span>
+				 </div>
+				 <div> 
+				     <div id="content1"></div>
+				 </div> 
+				 <div id="img4">
+				 </div> 
+			</div>
+			<div class="xinwenneirong">
+				<button id="shoucang" class="mui-icon mui-icon-star" style="width: 48%;"><p>收藏</p></button>
+				<button id="openPopover" class="mui-icon mui-icon-redo" style="width: 50%;"><p>分享</p></button>
+			</div>
+			<div id="pop" class="mui-popover mui-scroll-wrapper" style="background-color: #FFFFFF;width: 100%;height: 50%;margin-top: 27rem;position: fixed;bottom: 0;">
+			    <div style="width: 30%;display: inline-block;margin-left: 1rem;margin-top: 1rem;text-align: center;">
+					<span class="mui-icon" onclick="call('wechatFriend')">
+                       <svg aria-hidden="true" style="width: 3rem;height: 3rem;">
+                           <use xlink:href="#icon-weixin"></use>
+                       </svg></span><p>微信</p></div>
+			    <div style="width: 30%;display: inline-block;text-align: center;">
+					<span class="mui-icon" onclick="call('qqFriend')">
+                       <svg aria-hidden="true" style="width: 3rem;height: 3rem;">
+                           <use xlink:href="#icon-QQICON"></use>
+                       </svg></span><p>QQ</p></div>
+			    <div style="width: 30%;display: inline-block;text-align: center;">
+					<span class="mui-icon" onclick="call('qZone')">
+                       <svg aria-hidden="true" style="width: 3rem;height: 3rem;">
+                           <use xlink:href="#icon-QQkongjian"></use>
+                       </svg></span><p>QQ空间</p></div>
+			    <div style="width:30%;display: inline-block;margin-left: 1rem;text-align: center;">
+					<span class="mui-icon" onclick="call('wechatTimeline')">
+                       <svg aria-hidden="true" style="width: 3rem;height: 3rem;">
+                           <use xlink:href="#icon-weixinpengyouquan"></use>
+                       </svg></span><p>微信朋友圈</p></div>
+				<div style="width: 30%;display: inline-block;text-align: center;">
+					<span class="mui-icon" onclick="call('weibo')">
+                       <svg aria-hidden="true" style="width: 3rem;height: 3rem;">
+                           <use xlink:href="#icon-weibo"></use>
+                       </svg></span><p>微博</p></div>
+				<div style="width: 100%;display: inline-block;text-align: center;margin-top: 1rem;" id="openPopover1"><b>取消</b></div>
+			  </div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="../js/iconfont.js"></script>
+		<script src="../js/NativeShare.js"></script>
+		<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+		<script src="https://cdn.staticfile.org/jquery/3.4.0/jquery.min.js"></script>
+		<script src="https://cdn.staticfile.org/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+		<script>
+		    var _hmt = _hmt || [];
+		    (function () {
+		        var hm = document.createElement("script");
+		        hm.src = "https://hm.baidu.com/hm.js?d69321757dcfbfbe09dbddd4dca87b28";
+		        var s = document.getElementsByTagName("script")[0];
+		        s.parentNode.insertBefore(hm, s);
+		    })();
+		</script>
+		<script type="text/javascript">
+			var pop = document.getElementById("pop");
+			var mask = mui.createMask(function(){
+			      pop.classList.remove('mui-active');
+			 });
+						
+			mui('#openPopover')[0].addEventListener('tap',function(){
+			      mask.show();//显示遮罩
+			      pop.classList.add('mui-active');
+			 });
+			 
+			 document.getElementById("openPopover1").addEventListener('tap',function(){
+			 	mask.close(); 
+			     mui('#pop').popover('hide');
+			 });
+			
+			function GetRequest2(key)
+			 {
+			    var url = location.search;  
+			    var theRequest = new Object();
+			    if (url.indexOf("?") != -1) 
+			    {
+			        var str = url.substr(1);
+			        strs = str.split("&");
+			        for (var i = 0; i < strs.length; i++) 
+			        {
+			            theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+			        }
+			    }
+			    var value = theRequest[key];
+			    return value;
+			 }
+			var id=GetRequest2('id');
+			var temp='0',temp1;
+			$.ajax({
+			    url:"../shujuku/xinwenxiangqing.php?id="+id,
+			    dataType:"json",
+			    async:false,
+			    type:"get",//请求的方式
+				success:function(data){
+					 if(data == "" )
+					 	alert('该新闻不存在');
+					 else
+					 {
+						var t = data[0].content;
+						t=t.replaceAll('\\n',"<br />");
+						temp1=data[0].title;
+					 	document.getElementById('title').innerHTML='<p class="xinwen_title">'+data[0].title+'</p>';
+					 	document.getElementById('introduction').innerHTML='<p>'+data[0].site+"&nbsp&nbsp&nbsp"+data[0].source+"&nbsp&nbsp&nbsp"+data[0].pubtime+'</p>';
+					 	document.getElementById('content1').innerHTML='<p>'+"&nbsp&nbsp&nbsp&nbsp"+t+'</p>';
+						var t=data[0].pictures;
+						if(t!='[]'||t!=''||t!=null){
+							for(var x=0;x<t.length;x++)
+							{
+								if(t[x]=='h')
+								{
+									var p="";
+									for(var j=x;j<t.length;j++)
+									{
+										if(t[j]!='"'&&t[j]!='\'')
+											p+=t[j];
+										else
+										{
+											x=j;
+											break;
+										}
+									}
+									if(temp=='0')
+									   temp=p;
+									document.getElementById('img4').innerHTML+='<p><img width="100%" height="300px" src="'+p+'"></p>';
+							    }
+							}
+						  }
+					    }
+				},
+				error:function(){}
+			});
+			
+			var nativeShare = new NativeShare()
+			var shareData = {
+			    title:temp1,
+			    desc: '',
+			    // 如果是微信该link的域名必须要在微信后台配置的安全域名之内的。
+			    link: window.location.href,
+			    icon: temp,
+			    // 不要过于依赖以下两个回调，很多浏览器是不支持的
+			    success: function() {//alert('分享成功');
+				},
+			    fail: function() {//alert('分享失败');
+				}
+			}
+			nativeShare.setShareData(shareData)
+					
+			function call(command) {
+			    try {
+			        nativeShare.call(command)
+			    } catch (err) {
+			        // 如果不支持，你可以在这里做降级处理
+			        alert(err.message)
+			    }
+			}
+
+			var t=$.cookie("id");
+			var p=$.cookie("history");
+			$(function(){
+				 if(t!=null)
+				 {
+			        var arr = $.cookie("id").split(',');
+			        for (var i = 0; i < arr.length; i++) {
+			            if(parseInt(arr[i]) == parseInt(id)){
+			                document.getElementById('shoucang').innerHTML='<p style="color: #EC971F;">已收藏</p>';
+			                break;
+			            }
+			        };
+			        $("#shoucang").click(function(event) {
+			            var judge = true;
+			            for (var i = 0; i < arr.length; i++) {
+			                if(parseInt(arr[i]) == parseInt(id)){
+			                    arr.splice(i,1);
+			                    $.cookie("id", arr, { expires: 361});
+			                    document.getElementById('shoucang').innerHTML='<p style="color: #000000;">收藏</p>';
+			                    judge = false;
+			                    break;
+			                }
+			            };
+			            if(judge){
+			                $.cookie("id", $.cookie("id") + ","+id,{ expires: 3000, path: '/' });
+			                document.getElementById('shoucang').innerHTML='<p style="color: #EC971F;">已收藏</p>';
+			            }
+			        });
+				   }
+				   else
+				   {
+					   $("#shoucang").click(function(event) {
+					        $.cookie("id",id+",",{ expires: 3000, path: '/' });
+					        document.getElementById('shoucang').innerHTML='<p style="color: #EC971F;">已收藏</p>';
+					   });
+				   }
+			    });
+				$(function(){
+					  if(p!=null)
+					  {
+						  var arr = $.cookie("history").split(',');
+						  var flag=1;
+						  for (var i = 0; i < arr.length; i++) 
+						      if(parseInt(arr[i]) == parseInt(id))
+                                      flag=0;
+						  if(flag)
+						       $.cookie("history", $.cookie("history") + ","+id,{ expires: 3000, path: '/' });
+					  }
+					  else
+					     $.cookie("history",id+",",{ expires: 3000, path: '/' });
+				});
+		</script>
+</html>
