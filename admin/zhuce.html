@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+    <title></title>
+    <link href="css/mui.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <link href="css/mui.min.css" rel="stylesheet"/>
+	<script src="js/mui.js"></script>
+	<script src="js/mui.min.js"></script>
+	<script src="js/iconfont.js"></script>
+	<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+    <script type="text/javascript" charset="utf-8">
+      	mui.init();
+    </script>
+</head>
+<body>
+		<div class="mui-content">
+			<div id="input_example" class="mui-input-group" style="height: 50%;margin-top: 55%;">
+			    <div class="mui-input-row">
+			        <label>用户名：</label>
+			        <input id="username" type="text" class="mui-input-clear" placeholder="请输入用户名">
+			    </div>
+			    <div class="mui-input-row">
+			        <label>密码：</label>
+			        <input id="password" type="password" class="mui-input-clear" placeholder="请输入密码">
+			    </div>
+			 </div>
+			<div class="mui-button-row" style="margin-top:30px">
+			        <button type="button" class="mui-btn mui-btn-primary" style="width:80%;height: 40px;">注册</button>
+			</div>
+		</div>
+		<script type="text/javascript">
+			mui(document.body).on('tap', '.mui-btn', function(e) {
+			mui("#input_example input").each(function() {
+				//若当前input为空，则alert提醒 
+				if(!this.value || this.value.trim() == "") {
+				    var label = this.previousElementSibling;
+				    mui.toast(label.innerText + "不允许为空");
+				    check = false;
+				    return false;
+				}else{
+					check =true;
+				}
+			}); //校验通过，继续执行业务逻辑 
+				if(check){ 
+					mui('.mui-btn').button('loading');
+				    var myname =  document.getElementById("username").value;
+					var password1 =  document.getElementById("password").value;
+					mui.ajax('../shujuku/zhuce.php?username='+myname+'&password='+password1,{
+							/*data:{
+								password:password1
+							},*/
+							async:false,
+							dataType:'json',//服务器返回json格式数据
+							type:'post',//HTTP请求类型
+							success:function(data){
+								mui('.mui-btn').button('reset');
+								mui.toast('注册成功');
+								setTimeout(window.location.href='denglu.html',3000);
+							},
+							error:function(){mui.toast('注册失败')}
+						});
+				}
+			});
+		</script>
+</body>
+</html>

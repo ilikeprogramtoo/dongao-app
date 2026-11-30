@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+    <title></title>
+    <link href="css/mui.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <link href="css/mui.min.css" rel="stylesheet"/>
+	<script src="js/mui.js"></script>
+	<script src="js/mui.min.js"></script>
+	<script src="js/iconfont.js"></script>
+	<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+    <script type="text/javascript" charset="utf-8">
+      	mui.init();
+    </script>
+</head>
+<body>
+		<div class="mui-content">
+			<div id="input_example" class="mui-input-group" style="height: 50%;margin-top: 55%;">
+			    <div class="mui-input-row">
+			        <label>用户名：</label>
+			        <input id="username" type="text" class="mui-input-clear" placeholder="请输入用户名">
+			    </div>
+			    <div class="mui-input-row">
+			        <label>密码：</label>
+			        <input id="password" type="password" class="mui-input-clear mui-input-password" placeholder="请输入密码">
+			    </div>
+			 </div>
+			<div class="mui-button-row" style="margin-top:30px">
+			        <button type="button" data-loading-text="登录中" class="mui-btn mui-btn-primary" style="width:80%;height: 40px;">登录</button>
+					<p class="login__signup" style="margin-top: 1rem;">还没有账号? &nbsp;<a class="lianjie" target="_blank">立刻注册</a></p>
+			</div>
+		</div>
+		<script type="text/javascript">
+		  /*  mui(".lianjie").on("tap","a",function() {
+		      mui.openWindow({
+		        url: 'zhuce.html',
+		        id:'zhuce.html'
+		      });
+		    });*/
+			mui(document.body).on('tap', '.mui-btn', function(e) {
+			mui("#input_example input").each(function() {
+				//若当前input为空，则alert提醒 
+				if(!this.value || this.value.trim() == "") {
+				    var label = this.previousElementSibling;
+				    mui.toast(label.innerText + "不允许为空");
+				    check = false;
+				    return false;
+				}else{
+					check =true;
+				}
+			}); //校验通过，继续执行业务逻辑 
+				if(check){ 
+					mui('.mui-btn').button('loading');
+				    var myname =  document.getElementById("username").value;
+						mui.ajax('../shujuku/yonghu.php',{
+							data:{
+								username:myname,
+							},
+							dataType:'json',//服务器返回json格式数据
+							type:'get',//HTTP请求类型
+							success:function(data){
+								mui('.mui-btn').button('reset');
+								if(data==null||data==""||data==undefined)
+								{
+									mui.toast('用户名不存在');
+								}
+								else
+								{
+									if(data[0].密码==document.getElementById("password").value)
+									  window.location='index.html';
+									else
+									  mui.toast('密码错误');
+								}
+							}
+						});
+				}
+			});
+			/* $(function () {
+			 
+			        initView();
+			 
+			        $("#loginBtn").click(function () {
+			            if ($("#rememberMe").is(":checked")) {
+			                setCookie("cookie_account", $("#account").val());
+			                setCookie("cookie_password", $("#pwd").val());
+			                setCookie("rememberMe", true);
+			            } else {
+			                delCookie("cookie_account");
+			                delCookie("cookie_password");
+			                delCookie("rememberMe");
+			            }
+			 
+			 
+			            window.location.reload()
+			        });
+			    });
+			 
+			    function initView() {
+			        if (getCookie("cookie_account")) {
+			            $("#account").val(getCookie("cookie_account"));
+			        }
+			        if (getCookie("cookie_password")) {
+			            $("#pwd").val(getCookie("cookie_password"));
+			        }
+			        if (getCookie("rememberMe")) {
+			            $("#rememberMe").attr("checked", getCookie("rememberMe"));
+			        }
+			        $("#account").focus(function () {
+			            this.select();
+			        });
+			        $("#pwd").focus(function () {
+			            this.select();
+			        });
+			    }
+			 
+			    /**
+			     * 写入cookie
+			     * @param name  cookie 名
+			     * @param value  cookie 值
+			     */
+			   /* function setCookie(name, value) {
+			        var Days = 30; //此 cookie 将被保存 30 天
+			        var exp = new Date();
+			        exp.setTime(exp.getTime() + Days * 24 * 60 * 60 * 1000);
+			        document.cookie = name + "=" + escape(value) + ";expires=" + exp.toGMTString();
+			    }
+			    /**
+			     * 删除cookie
+			     * @param name
+			     */
+			   /* function delCookie(name) {
+			        var exp = new Date();
+			        exp.setTime(exp.getTime() - 1);
+			        var cval = getCookie(name);
+			        if (cval != null) document.cookie = name + "=" + cval + ";expires=" + exp.toGMTString();
+			    }
+			    /**
+			     * 读取cookie
+			     * @param name
+			     * @returns
+			     */
+			    /* function getCookie(name) {
+			        var arr = document.cookie.match(new RegExp("(^| )" + name + "=([^;]*)(;|$)"));
+			        if (arr != null)
+			            return unescape(arr[2]);
+			        return null;
+			    } */ 
+		</script>
+</body>
+</html>
