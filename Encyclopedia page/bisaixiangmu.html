@@ -1,0 +1,781 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport"
+			content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/iconfont1.css" rel="stylesheet" />
+		<link href="../css/iconfont.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div class="center1"
+				style="position: fixed; z-index: 1;background-color: #FFFFFF;height: 3rem;">
+			  <ul class="nav-list" style="margin-top: 0.5rem;">
+				<li style="width: 6.5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="ziyou" href="javascript:load_home();">
+				  	自由式滑雪
+				  </a></li>
+				  <li style="width: 3rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="bingqiu" href="javascript:load_home1();">
+				  	冰球</a></li>
+				 <li style="width: 3rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="binghu" href="javascript:load_home2();">
+					冰壶
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="beiou" href="javascript:load_home3();">
+				  	北欧两项
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="danban" href="javascript:load_home4();">
+				  	单板滑雪
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="duandao" href="javascript:load_home5();">
+				  	短道速滑
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="dongji" href="javascript:load_home6();">
+				  	冬季两项
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="huayang" href="javascript:load_home7();">
+				  	花样滑冰
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="yueye" href="javascript:load_home8();">
+				  	越野滑雪
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="tiaotai" href="javascript:load_home9();">
+				  	跳台滑雪
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="sudu" href="javascript:load_home10();">
+				  	速度滑冰
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="gangjia" href="javascript:load_home11();">
+				  	钢架雪车
+				  </a></li>
+				  <li style="width: 3rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="xueqiao" href="javascript:load_home12();">
+				  	雪橇
+				  </a></li>
+				  <li style="width: 2.5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="xueche" href="javascript:load_home13();">
+				  	雪车
+				  </a></li>
+				  <li style="width: 4.5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="gaoshan" href="javascript:load_home14();">
+				  	高山滑雪
+				  </a></li>
+				</ul>
+			</div>
+			<span id="openPopover" class="mui-btn mui-btn-primary mui-icon mui-icon-plus"
+				 style="border: 0; background-color:#FFFFFF; color: #cccc99;
+				 font-size: 1.4rem;position: fixed;right: 5%;z-index: 100;"></span>
+			<div id="pop" class="mui-popover mui-scroll-wrapper" style="overflow: scroll;background-color: #FFFFFF;width: 100%;height: 90%;margin-top: 4rem;position: fixed;">
+					<div class="mui-scroll">
+				<div style="position: fixed;width: 100%;background-color: #FFFFFF;">
+					<span id="openPopover1" class="iconfont" style="margin-left: 2rem;float: left;margin-top: 1rem;">&#xe612;</span>
+					<p style="width: 80%;color: #000000;font-size: 1.2rem;float: left;text-align: center;margin-top: 1rem;"><b>比赛项目</b></p>	
+				</div>
+				<div class="baike_lianjie" style="margin-top: 5rem;"><a href="javascript:load_home();"><span class="iconfont">&#xe67c;</span>
+						<p>自由式滑雪</p>
+					</a></div>
+				<div class="baike_lianjie" style="margin-top: 5rem;"><a href="javascript:load_home1();"><span class="iconfont">&#xe67f;</span>
+						<p>冰球</p>
+					</a></div>
+				<div class="baike_lianjie" style="margin-top: 5rem;"><a href="javascript:load_home2();"><span class="iconfont">&#xe673;</span>
+						<p>冰壶</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home3();"><span class="iconfont">&#xe674;</span>
+						<P>北欧两项</P>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home4();"><span class="iconfont">&#xe67d;</span>
+						<p>单板滑雪</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home5();"><span class="iconfont">&#xe672;</span>
+						<p>短道速滑</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home6();"><span class="iconfont">&#xe676;</span>
+						<p>冬季两项</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home7();"><span class="iconfont">&#xe678;</span>
+						<p>花样滑冰</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home8();"><span class="iconfont">&#xe67b;</span>
+						<p>越野滑雪</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home9();"><span class="iconfont">&#xe675;</span>
+						<p>跳台滑雪</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home10();"><span class="iconfont">&#xe679;</span>
+						<p>速度滑冰</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home11();"><span class="iconfont">&#xe677;</span>
+						<p>钢架雪车</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home12();"><span class="iconfont">&#xe671;</span>
+						<p>雪橇</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home13();"><span class="iconfont">&#xe67a;</span>
+						<p>雪车</p>
+					</a></div>
+				<div class="baike_lianjie"><a href="javascript:load_home14();"><span class="iconfont">&#xe67e;</span>
+						<P>高山滑雪</P>
+					</a></div>
+					</div>
+			</div>
+			<div id="content" class="addt"></div>
+		</div>
+	</body>
+	<script src="../js/iconfont1.js"></script>
+	<script src="../js/iconfont.js"></script>
+	<script src="../js/mui.js"></script>
+	<script src="../js/mui.min.js"></script>
+	<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+	<script type="text/javascript">
+		var pop = document.getElementById("pop");
+		var mask = mui.createMask(function() {
+			pop.classList.remove('mui-active');
+		});
+
+		mui('#openPopover')[0].addEventListener('tap', function() {
+			mask.show(); //显示遮罩
+			pop.classList.add('mui-active');
+		});
+		
+		document.getElementById("openPopover1").addEventListener('tap',function(){
+			mask.close(); 
+		    mui('#pop').popover('hide');
+		});
+		
+		function scrollX (n){
+		  let ele = $('.nav-item').eq(n),           // 当前操作元素
+		    e_width = ele.outerWidth(),             // 元素占位宽度
+		    ul = $('.nav-list'),                        // 父元素
+		    w_width = ul.outerWidth(),              // 父元素宽度，即滚动的框的宽度
+		    scroll_width = ul.scrollLeft()          // 滚动条卷去宽度
+		  let _x = ele.position().left              // 相对父元素偏移量，需给父元素添加定位 position
+		  // 尾部隐藏时，需滚动距离 = 当前操作元素在父元素中偏移量 + 元素占位宽度 - 父元素宽度 + 滚动条卷去宽度
+		  let offset_left = _x + e_width - w_width + scroll_width
+		  if( _x > w_width-e_width){
+		    // 尾部被遮挡
+		    ul.animate({scrollLeft: offset_left+50}, 200)
+		  }else if( _x <0){
+		    // 头部被遮挡时，比较简单，直接控制滚动条位置为 :
+		    // 滚动条当前位置 - 操作元素在父元素中偏移量(此时为负)
+		    ul.animate({scrollLeft: scroll_width + _x }, 200)
+		  }
+		}
+		
+		function GetRequest2(key) {
+			var url = location.search;
+			var theRequest = new Object();
+			if (url.indexOf("?") != -1) {
+				var str = url.substr(1);
+				strs = str.split("&");
+				for (var i = 0; i < strs.length; i++) {
+					theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+				}
+			}
+			var value = theRequest[key];
+			return value;
+		}
+		var name = GetRequest2('bisai');
+		var str = '../tiaozhuan/bisaixiangmuxiangqing.html?bisai=' + name;
+		document.getElementById("content").innerHTML =
+			'<object type="text/html" data="' + str + '" width="100%" height="600px"></object>';
+		if (name == '1')
+			document.getElementById("ziyou").style.color = "#5500FF";
+		else if (name == '2')
+			document.getElementById("bingqiu").style.color = "#5500FF";
+		else if (name == '3')
+			document.getElementById("binghu").style.color = "#5500FF";
+		else if (name == '4')
+			document.getElementById("beiou").style.color = "#5500FF";
+		else if (name == '5') {
+			document.getElementById("danban").style.color = "#5500FF";
+			scrollX (4);
+		} else if (name == '6') {
+			document.getElementById("duandao").style.color = "#5500FF";
+			scrollX (5);
+		} else if (name == '7') {
+			document.getElementById("dongji").style.color = "#5500FF";
+			scrollX (6);
+		} else if (name == '8') {
+			document.getElementById("huayang").style.color = "#5500FF";
+			scrollX (7);
+		} else if (name == '9') {
+			document.getElementById("yueye").style.color = "#5500FF";
+			scrollX (8);
+		} else if (name == '10') {
+			document.getElementById("tiaotai").style.color = "#5500FF";
+			scrollX (9);
+		} else if (name == '11') {
+			document.getElementById("sudu").style.color = "#5500FF";
+			scrollX (10);
+		} else if (name == '12') {
+			document.getElementById("gangjia").style.color = "#5500FF";
+			scrollX (11);
+		} else if (name == '13') {
+			document.getElementById("xueqiao").style.color = "#5500FF";
+			scrollX (12);
+		} else if (name == '14') {
+			document.getElementById("xueche").style.color = "#5500FF";
+			scrollX (13);
+		} else if (name == '15') {
+			document.getElementById("gaoshan").style.color = "#5500FF";
+			scrollX (14);
+		}
+
+		function load_home() {
+			scrollX (0);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=1" width="100%" height="600px"></object>';
+			if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3') 
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4') 
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5') 
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";	
+			document.getElementById("ziyou").style.color = "#5500FF";
+			name = '1';
+		}
+
+		function load_home1() {
+			scrollX (1);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=2" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("bingqiu").style.color = "#5500FF";
+			name = '2';
+		}
+
+		function load_home2() {
+			scrollX (2);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=3" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("binghu").style.color = "#5500FF";
+			name = '3';
+		}
+
+		function load_home3() {
+			scrollX (3);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=4" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";	
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("beiou").style.color = "#5500FF";
+			name = '4';
+		}
+
+		function load_home4() {
+			scrollX (4);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=5" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";	
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("danban").style.color = "#5500FF";
+			name = '5';
+		}
+
+		function load_home5() {
+			scrollX (5);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=6" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";	
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("duandao").style.color = "#5500FF";
+			name = '6';
+		}
+
+		function load_home6() {
+			scrollX (6);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=7" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("dongji").style.color = "#5500FF";
+			name = '7';
+		}
+
+		function load_home7() {
+			scrollX (7);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=8" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("huayang").style.color = "#5500FF";
+			name = '8';
+		}
+
+		function load_home8() {
+			scrollX (8);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=9" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("yueye").style.color = "#5500FF";
+			name = '9';
+		}
+
+		function load_home9() {
+			scrollX (9);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=10" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("tiaotai").style.color = "#5500FF";
+			name = '10';
+		}
+
+		function load_home10() {
+			scrollX (10);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=11" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("sudu").style.color = "#5500FF";
+			name = '11';
+		}
+
+		function load_home11() {
+			scrollX (11);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=12" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("gangjia").style.color = "#5500FF";
+			name = '12';
+		}
+
+		function load_home12() {
+			scrollX (12);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=13" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("xueqiao").style.color = "#5500FF";
+			name = '13';
+		}
+
+		function load_home13() {
+			scrollX (13);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=14" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";
+			else if (name == '15')
+				document.getElementById("gaoshan").style.color = "#9c9c9c";
+			document.getElementById("xueche").style.color = "#5500FF";
+			name = '14';
+		}
+
+		function load_home14() {
+			scrollX (14);
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tiaozhuan/bisaixiangmuxiangqing.html?bisai=15" width="100%" height="600px"></object>';
+			if (name == '1')
+				document.getElementById("ziyou").style.color = "#9c9c9c";
+			else if (name == '2') 
+				document.getElementById("bingqiu").style.color = "#9c9c9c";
+			else if (name == '3')
+				document.getElementById("binghu").style.color = "#9c9c9c";
+			else if (name == '4')
+				document.getElementById("beiou").style.color = "#9c9c9c";
+			else if (name == '5')
+				document.getElementById("danban").style.color = "#9c9c9c";
+			else if (name == '6')
+				document.getElementById("duandao").style.color = "#9c9c9c";
+			else if (name == '7')
+				document.getElementById("dongji").style.color = "#9c9c9c";
+			else if (name == '8')
+				document.getElementById("huayang").style.color = "#9c9c9c";
+			else if (name == '9')
+				document.getElementById("yueye").style.color = "#9c9c9c";
+			else if (name == '10')
+				document.getElementById("tiaotai").style.color = "#9c9c9c";
+			else if (name == '11')
+				document.getElementById("sudu").style.color = "#9c9c9c";
+			else if (name == '12')
+				document.getElementById("gangjia").style.color = "#9c9c9c";
+			else if (name == '13')
+				document.getElementById("xueqiao").style.color = "#9c9c9c";	
+			else if (name == '14')
+				document.getElementById("xueche").style.color = "#9c9c9c";
+			document.getElementById("gaoshan").style.color = "#5500FF";
+			name = '15';
+		}
+	</script>
+</html>

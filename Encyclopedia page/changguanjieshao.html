@@ -1,0 +1,652 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/iconfont1.css" rel="stylesheet" />
+		<link href="../css/iconfont.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div class="center1" style="position: fixed; z-index: 1;background-color: #FFFFFF;height: 3rem;">
+			    <ul class="nav-list" style="margin-top: 0.6rem;">
+					<li style="width: 8.5rem;display: inline-block;height: 50px;" class="nav-item">
+			        <a id="niaochao" href="javascript:load_home();">
+			            鸟巢国家体育馆
+			        </a></li>
+					<li style="width: 6.5rem;display: inline-block;height: 50px;" class="nav-item">
+			        <a id="shoudu" href="javascript:load_home1();">
+			            首都体育馆
+			        </a></li>
+					<li style="width: 8rem;display: inline-block;height: 50px;" class="nav-item">
+			        <a id="shougang" href="javascript:load_home2();">
+			            首钢滑雪大跳台
+			        </a></li>
+					<li style="width: 6rem;display: inline-block;height: 50px;" class="nav-item">
+			        <a id="suhua" href="javascript:load_home3();">
+                        国家速滑馆
+			        </a></li>
+					<li style="width: 8rem;display: inline-block;height: 50px;" class="nav-item">
+			        <a id="wukesong" href="javascript:load_home4();">
+			            五棵松体育中心
+			        </a></li>
+					<li style="width: 6rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="tiyu" href="javascript:load_home5();">
+					    国家体育馆
+					</a></li>
+					<li style="width: 7rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="youyong" href="javascript:load_home6();">
+					    国家游泳中心
+					</a></li>
+					<li style="width: 9rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="gaoshan" href="javascript:load_home7();">
+					    国家高山滑雪中心
+					</a></li>
+					<li style="width: 9rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="xueche" href="javascript:load_home8();">
+					    国家雪车雪橇中心
+					</a></li>
+					<li style="width: 7rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="yunding" href="javascript:load_home9();">
+					    云顶滑雪公园
+					</a></li>
+					<li style="width: 9rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="dongji" href="javascript:load_home10();">
+					    国家冬季两项中心
+					</a></li>
+					<li style="width: 9rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="tiaotai" href="javascript:load_home11();">
+					    国家跳台滑雪中心
+					</a></li>
+					<li style="width: 12rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="yueye" href="javascript:load_home12();">
+					    国家越野滑雪中心
+					</a></li>
+			    </ul>
+			</div>
+			<span id="openPopover" class="mui-btn mui-btn-primary mui-icon mui-icon-plus" 
+				 style="border: 0; background-color:#FFFFFF; color: #cccc99;
+				 font-size: 1.4rem;position: fixed;right: 5%;z-index: 100;"></span>
+			<div id="pop" class="mui-popover mui-scroll-wrapper" style="overflow: scroll;background-color: #FFFFFF;width: 100%;height: 90%;margin-top: 4rem;position: fixed;">
+					<div class="mui-scroll">
+				<div style="position: fixed;width: 100%;background-color: #FFFFFF;">
+					<span id="openPopover1" class="iconfont" style="margin-left: 2rem;float: left;margin-top: 1rem;">&#xe612;</span>
+					<p style="width: 80%;color: #000000;font-size: 1.2rem;float: left;text-align: center;margin-top: 1rem;"><b>场馆介绍</b></p>	
+				</div>
+			    <div class="baike_lianjie1" style="margin-top: 4rem;"><a href="javascript:load_home();"><img src="../img/niaochao.jpg"><p>鸟巢国家体育场</p></a></div>
+			    <div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home1();"><img src="../img/shoudutiyuguan.jpg"><p>首都体育馆&nbsp;&nbsp;&nbsp;&nbsp;</p></a></div>
+			    <div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home2();"><img src="../img/shouganghuaxuedatiaotai.jpg"><p>首钢滑雪大跳台</p></a></div>
+			    <div class="baike_lianjie1"><a href="javascript:load_home3();"><img src="../img/guojiasuhuaguan.jpg"><p>国家速滑馆&nbsp;&nbsp;&nbsp;</p></a></div>
+				<div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home4();"><img src="../img/wukesongtiyuzhongxin.jpg"><p>五棵松体育中心</p></a></div>
+				<div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home5();"><img src="../img/guojiatiyuguan.jpg"><p>国家体育馆&nbsp;&nbsp;&nbsp;</p></a></div>
+				<div class="baike_lianjie1"><a href="javascript:load_home6();"><img src="../img/guojiayouyongzhongxin.jpg"><p>国家游泳中心</p></a></div>
+				<div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home7();"><img src="../img/guojiagaoshanhuaxuezhongxin.jpg"><p>国家高山滑雪中心</p></a></div>
+				<div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home8();"><img src="../img/guojiaxuechexueqiaozhongxin.jpg"><p>国家雪车雪橇中心</p></a></div>
+				<div class="baike_lianjie1"><a href="javascript:load_home9();"><img src="../img/yundinghuaxuegongyuan.jpg"><p>云顶滑雪公园</p></a></div>
+				<div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home10();"><img src="../img/guojiadongjiliangxiangzhongxin.png"><p>国家冬季两项中心</p></a></div>
+				<div class="baike_lianjie1" style="margin-left: 1.5rem;"><a href="javascript:load_home11();"><img src="../img/guojiatiaotaihuaxuezhongxin.jpg"><p>国家跳台滑雪中心</p></a></div>
+				<div class="baike_lianjie1"><a href="javascript:load_home12();"><img src="../img/guojiayueyehuaxuezhongxin.jpg"><p>国家越野滑雪中心</p></a></div>
+				</div>
+			  </div>
+			</div>
+			<div id="content" class="addt2"></div>
+		</div>
+	</body>
+	    <script src="../js/iconfont1.js"></script>
+		<script src="../js/iconfont.js"></script>
+        <script src="../js/mui.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			var pop = document.getElementById("pop");
+			var mask = mui.createMask(function(){
+			      pop.classList.remove('mui-active');
+			 });
+						
+			mui('#openPopover')[0].addEventListener('tap',function(){
+			      mask.show();//显示遮罩
+			      pop.classList.add('mui-active');
+			 });
+			 
+			 document.getElementById("openPopover1").addEventListener('tap',function(){
+			 	mask.close(); 
+			     mui('#pop').popover('hide');
+			 });
+			 
+			 function scrollX (n){
+			   let ele = $('.nav-item').eq(n),           // 当前操作元素
+			     e_width = ele.outerWidth(),             // 元素占位宽度
+			     ul = $('.nav-list'),                        // 父元素
+			     w_width = ul.outerWidth(),              // 父元素宽度，即滚动的框的宽度
+			     scroll_width = ul.scrollLeft()          // 滚动条卷去宽度
+			   let _x = ele.position().left              // 相对父元素偏移量，需给父元素添加定位 position
+			   // 尾部隐藏时，需滚动距离 = 当前操作元素在父元素中偏移量 + 元素占位宽度 - 父元素宽度 + 滚动条卷去宽度
+			   let offset_left = _x + e_width - w_width + scroll_width
+			   if( _x > w_width-e_width){
+			     // 尾部被遮挡
+			     ul.animate({scrollLeft: offset_left+50}, 200)
+			   }else if( _x <0){
+			     // 头部被遮挡时，比较简单，直接控制滚动条位置为 :
+			     // 滚动条当前位置 - 操作元素在父元素中偏移量(此时为负)
+			     ul.animate({scrollLeft: scroll_width + _x }, 200)
+			   }
+			 }
+			 
+			  function GetRequest2(key)
+			   {
+			      var url = location.search;  
+			      var theRequest = new Object();
+			      if (url.indexOf("?") != -1) 
+			      {
+			          var str = url.substr(1);
+			          strs = str.split("&");
+			          for (var i = 0; i < strs.length; i++) 
+			          {
+			              theRequest[strs[i].split("=")[0]] = unescape(strs[i].split("=")[1]);
+			          }
+			      }
+			      var value = theRequest[key];
+			      return value;
+			   }
+			  var name=GetRequest2('changguan');
+			  if(name=='niaochao')
+			  {
+				  document.getElementById("content").innerHTML =
+			     '<object type="text/html" data="../changguanxiangmu/niaochaoguojiatiyuguan.html" width="100%" height="600px"></object>';
+				 document.getElementById('niaochao').style.color="#5500FF";
+			  }
+			   else if(name=='shoudu')
+			   {
+				   document.getElementById("content").innerHTML =
+			     '<object type="text/html" data="../changguanxiangmu/shoudutiyuanguan.html" width="100%" height="600px"></object>';
+				 document.getElementById('shoudu').style.color="#5500FF";
+			   }
+				else if(name=='shougang')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/shouganghuaxuedatiaotai.html" width="100%" height="600px"></object>';
+				  document.getElementById('shougang').style.color='#5500FF';
+				  scrollX (n);
+				}
+				else if(name=='suhua')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiasuhuaguan.html" width="100%" height="600px"></object>';
+				  document.getElementById('suhua').style.color='#5500FF';
+				  scrollX(3);
+				}
+			    else if(name=='wukesong')
+				{
+					document.getElementById("content").innerHTML =
+			      '<object type="text/html" data="../changguanxiangmu/wukesongtiyuzhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('wukesong').style.color='#5500FF';
+				  scrollX(4);
+				}
+				else if(name=='tiyu')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiatiyuguan.html" width="100%" height="600px"></object>';
+				  document.getElementById('tiyu').style.color='#5500FF';
+				 scrollX(5);
+				}
+				else if(name=='youyong')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiayouyongzhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('youyong').style.color='#5500FF';
+				  scrollX(6);
+				}
+				else if(name=='gaoshan')
+				{
+					 document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiagaoshanhuaxuezhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('gaoshan').style.color='#5500FF';
+				  scrollX(7);
+				}
+				else if(name=='xueche')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiaxuechexueqiaozhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('xueche').style.color='#5500FF';
+				  scrollX (8);
+				}
+				else if(name=='yunding')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/yundinghuaxuegongyuan.html" width="100%" height="600px"></object>';
+				  document.getElementById('yunding').style.color='#5500FF';
+				  scrollX (9);
+				}
+				else if(name=='dongji')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiadongjiliangxiangzhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('dongji').style.color='#5500FF';
+				  scrollX (10);
+				}
+				else if(name=='tiaotai')
+				{
+					 document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiatiaotaihuaxuezhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('tiaotai').style.color='#5500FF';
+				  scrollX (11);
+				}
+				else if(name=='yueye')
+				{
+					document.getElementById("content").innerHTML =
+				  '<object type="text/html" data="../changguanxiangmu/guojiayueyehuaxuezhongxin.html" width="100%" height="600px"></object>';
+				  document.getElementById('yueye').style.color='#5500FF';
+				  scrollX(12);
+				}
+			   function load_home() {
+			      document.getElementById("content").innerHTML = 
+				  '<object type="text/html" data="../changguanxiangmu/niaochaoguojiatiyuguan.html" width="100%" height="600px"></object>';
+                   if(name=='shoudu')
+				  	  document.getElementById('shoudu').style.color="#9c9c9c";
+				  	else if(name=='shougang')
+				  		document.getElementById('shougang').style.color='#9c9c9c';
+				  	else if(name=='suhua')
+				  		document.getElementById('suhua').style.color='#9c9c9c';
+				    else if(name=='wukesong')
+				  		document.getElementById('wukesong').style.color='#9c9c9c';
+				  	else if(name=='tiyu')
+				  		document.getElementById('tiyu').style.color='#9c9c9c';
+				  	else if(name=='youyong')
+				  		document.getElementById('youyong').style.color='#9c9c9c';
+				  	else if(name=='gaoshan')
+				  		document.getElementById('gaoshan').style.color='#9c9c9c';
+				  	else if(name=='xueche')
+				  		document.getElementById('xueche').style.color='#9c9c9c';
+				  	else if(name=='yunding')
+				  		document.getElementById('yunding').style.color='#9c9c9c';
+				  	else if(name=='dongji')
+				  		document.getElementById('dongji').style.color='#9c9c9c';
+				  	else if(name=='tiaotai')
+				  		document.getElementById('tiaotai').style.color='#9c9c9c';
+				  	else if(name=='yueye')
+				  		document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('niaochao').style.color='#5500FF';
+					name='niaochao';
+					scrollX(0);
+				  }
+				function load_home1() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/shoudutiyuguan.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+				    else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('shoudu').style.color='#5500FF';
+					name='shoudu';
+					scrollX(1);
+				}  
+				function load_home2() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/shouganghuaxuedatiaotai.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+				  	  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('shougang').style.color='#5500FF';
+					name='shougang';
+					scrollX(2);
+				} 
+				function load_home3() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiasuhuaguan.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('suhua').style.color='#5500FF';
+					name='suhua';
+					scrollX (3);
+				} 
+				function load_home4() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/wukesongtiyuzhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('wukesong').style.color='#5500FF';
+					name='wukesong';
+					scrollX (4);
+				} 
+				function load_home5() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiatiyuguan.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('tiyu').style.color='#5500FF';
+					name='tiyu';
+					scrollX (5);
+				} 
+				function load_home6() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiayouyongzhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('youyong').style.color='#5500FF';
+					name='youyong';
+					scrollX(6);
+				} 
+				function load_home7() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiagaoshanhuaxuezhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('gaoshan').style.color='#5500FF';
+					name='gaoshan';
+					scrollX (7);
+				} 
+				function load_home8() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiaxuechexueqiaozhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('xueche').style.color='#5500FF';
+					name='xueche';
+					scrollX (8);
+				} 
+				function load_home9() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/yundinghuaxuegongyuan.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('yunding').style.color='#5500FF';
+					name='yunding';
+					scrollX (9);
+				} 
+				function load_home10() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiadongjiliangxiangzhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('dongji').style.color='#5500FF';
+					name='dongji';
+					scrollX (10);
+				} 
+				function load_home11() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiatiaotaihuaxuezhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='yueye')
+						document.getElementById('yueye').style.color='#9c9c9c';
+					document.getElementById('tiaotai').style.color='#5500FF';
+					name='tiaotai';
+					scrollX (11);
+				} 
+				function load_home12() {
+				   document.getElementById("content").innerHTML = 
+					'<object type="text/html" data="../changguanxiangmu/guojiayueyehuaxuezhongxin.html" width="100%" height="600px"></object>';
+					if(name=='niaochao')
+						document.getElementById('niaochao').style.color="#9c9c9c";
+					else if(name=='shoudu')
+					  document.getElementById('shoudu').style.color="#9c9c9c";
+					else if(name=='shougang')
+						document.getElementById('shougang').style.color='#9c9c9c';
+					else if(name=='suhua')
+						document.getElementById('suhua').style.color='#9c9c9c';
+					else if(name=='wukesong')
+						document.getElementById('wukesong').style.color='#9c9c9c';
+					else if(name=='tiyu')
+						document.getElementById('tiyu').style.color='#9c9c9c';
+					else if(name=='youyong')
+						document.getElementById('youyong').style.color='#9c9c9c';
+					else if(name=='gaoshan')
+						document.getElementById('gaoshan').style.color='#9c9c9c';
+					else if(name=='xueche')
+						document.getElementById('xueche').style.color='#9c9c9c';
+					else if(name=='yunding')
+						document.getElementById('yunding').style.color='#9c9c9c';
+					else if(name=='dongji')
+						document.getElementById('dongji').style.color='#9c9c9c';
+					else if(name=='tiaotai')
+						document.getElementById('tiaotai').style.color='#9c9c9c';
+					document.getElementById('yueye').style.color='#5500FF';
+					name='yueye';
+					scrollX (12);
+				} 
+		</script>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/iconfont1.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div style="width: 100%;text-align: center;margin-bottom: 1rem;margin-top: 0.5rem;height: 100%;">
+				<button id="return" class="mui-icon mui-icon-arrowleft" 
+				type="button" onclick="javascript:window.history.go(-1);return false;" style="border: 0;font-size: 1.2rem;width: 10%;float: left;"></button>
+				<b style="font-size: 1.4rem;">统计分析</b>
+			</div>
+			<div class="center1" style="position: fixed; z-index: 1;background-color: #FFFFFF;width: 100%;">
+			  <ul class="nav-list">
+				<li style="width: 10.3rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="01" href="javascript:load_home();">
+				  	各国历史与奖牌分析
+				  </a></li>
+				  <li style="width: 4.5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="02" href="javascript:load_home1();">
+				  	优劣分析
+				</a></li>
+				 <li style="width: 3rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="03" href="javascript:load_home2();">
+					选手分析
+				  </a></li>
+				</ul>
+			</div>
+			<div id="content" class="addt3" style="width: 100%;"></div>
+		</div>
+	</body>
+	    <script src="../js/iconfont1.js"></script>
+        <script src="../js/mui.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			
+			document.getElementById("content").innerHTML =
+				'<object type="text/html" data="../tongjifenxixiangmu/geguofenxi.html" width="100%" height="600px"></object>';
+			document.getElementById('01').style.color="#5500FF";
+			var name='01';
+			
+			function load_home() {
+				document.getElementById("content").innerHTML =
+					'<object type="text/html" data="../tongjifenxixiangmu/geguofenxi.html" width="100%" height="600px"></object>';
+				if (name == '02') 
+					document.getElementById("02").style.color = "#9c9c9c";
+				else if (name == '03') 
+					document.getElementById("03").style.color = "#9c9c9c";
+				document.getElementById('01').style.color="#5500FF";
+				name = '01';
+			}
+			
+			function load_home1() {
+				document.getElementById("content").innerHTML =
+					'<object type="text/html" data="../tongjifenxixiangmu/youliefenxi.html" width="100%" height="600px"></object>';
+				if (name == '01')
+					document.getElementById("01").style.color = "#9c9c9c";
+				else if (name == '03')
+					document.getElementById("03").style.color = "#9c9c9c";
+				document.getElementById("02").style.color = "#5500FF";
+				name = '02';
+			}
+			
+			function load_home2() {
+				document.getElementById("content").innerHTML =
+					'<object type="text/html" data="../tongjifenxixiangmu/xuanshoufenxi.html" width="100%" height="600px"></object>';
+				if (name == '01')
+					document.getElementById("01").style.color = "#9c9c9c";
+				else if (name == '02') 
+					document.getElementById("02").style.color = "#9c9c9c";
+                document.getElementById("03").style.color = "#5500FF";
+                name = '03';
+			}
+		</script>
+		
+</html>
