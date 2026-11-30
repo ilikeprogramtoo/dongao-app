@@ -1,0 +1,255 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet" />
+		<link href="../css/iconfont.css" rel="stylesheet" />
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div style="width: 100%;margin-bottom: 0.5rem;margin-top: 0.5rem;position: fixed;z-index: 3;">
+				<button id="return" class="mui-icon mui-icon-arrowleft" type="button" onclick="javascript:window.history.go(-1);return false;"  style="border: 0;font-size: 1.2rem;width: 10%;float: left;"></button>
+				<b style="font-size: 1.4rem;margin-left: 30%;">中华文化</b>
+			</div>
+			<div class="center1"
+				style="position: fixed; z-index: 1;background-color: #FFFFFF;top: 3rem;">
+			  <ul class="nav-list">
+				<li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="diyu" href="javascript:load_home();">
+				  	地域风光
+				  </a></li>
+				<li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="fushi" href="javascript:load_home1();">
+				  	服饰文化
+				</a></li>
+				 <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+					<a id="keji" href="javascript:load_home2();">
+					科技文化
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="renwen" href="javascript:load_home3();">
+				  	人文景致
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="wenxue" href="javascript:load_home4();">
+				  	文学艺术
+				  </a></li>
+				  <li style="width: 5rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="yinshi" href="javascript:load_home5();">
+				  	饮食文化
+				  </a></li>
+				  <li style="width: 7rem;display: inline-block;height: 50px;" class="nav-item">
+				  <a id="zongjiao" href="javascript:load_home6();">
+				  	宗教文化
+				  </a></li>
+				</ul>
+			</div>
+			<div style="position:fixed; margin-left: 20rem; z-index: 100; background-color: #FFFFFF;top: 2.2rem;">
+				<button id="openPopover" class="mui-btn mui-btn-primary mui-icon mui-icon-plus"
+					style="border: 0; background-color: #FFFFFF; color: #cccc99; font-size: 1.5rem;border-radius: 3rem;"></button>
+			</div>
+			<div id="pop" class="mui-popover mui-scroll-wrapper" style="overflow: scroll;background-color: #FFFFFF;width: 100%;height: 80%;margin-top: 10rem;position: fixed;">
+					<div class="mui-scroll">
+				<div style="position: fixed;width: 100%;background-color: #FFFFFF;">
+					<span id="openPopover1" class="iconfont" style="margin-left: 2rem;float: left;margin-top: 1rem;">&#xe612;</span>
+					<p style="width: 80%;color: #000000;font-size: 1.2rem;float: left;text-align: center;margin-top: 1rem;"><b>危机事件</b></p>	
+				</div>
+			    <div class="baike_lianjie2"><a href="javascript:load_home();"><p>地域风光</p></a></div>
+			    <div class="baike_lianjie2"><a href="javascript:load_home1();"><p>服饰文化</p></a></div>
+			    <div class="baike_lianjie2"><a href="javascript:load_home2();"><p>科技文化</p></a></div>
+			    <div class="baike_lianjie2"><a href="javascript:load_home3();"><p>人文景致</p></a></div>
+				<div class="baike_lianjie2"><a href="javascript:load_home4();"><p>文学艺术</p></a></div>
+				<div class="baike_lianjie2"><a href="javascript:load_home5();"><p>饮食文化</p></a></div>
+				<div class="baike_lianjie2"><a href="javascript:load_home6();"><p>宗教文化</p></a></div>
+				</div>
+				</div>
+			</div>
+			<div id="content" class="addt" style="margin-top: 5rem;"></div>
+		</div>
+	</body>
+	    <script src="../js/iconfont.js"></script>
+        <script src="../js/mui.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script type="text/javascript">
+			mui.init();
+			var pop = document.getElementById("pop");
+			var mask = mui.createMask(function(){
+			      pop.classList.remove('mui-active');
+			 });
+						
+			mui('#openPopover')[0].addEventListener('tap',function(){
+			      mask.show();//显示遮罩
+			      pop.classList.add('mui-active');
+			 });
+			 
+			 document.getElementById("openPopover1").addEventListener('tap',function(){
+			 	mask.close(); 
+			     mui('#pop').popover('hide');
+			 });
+			 
+			 function scrollX (n){
+			   let ele = $('.nav-item').eq(n),           // 当前操作元素
+			     e_width = ele.outerWidth(),             // 元素占位宽度
+			     ul = $('.nav-list'),                        // 父元素
+			     w_width = ul.outerWidth(),              // 父元素宽度，即滚动的框的宽度
+			     scroll_width = ul.scrollLeft()          // 滚动条卷去宽度
+			   let _x = ele.position().left              // 相对父元素偏移量，需给父元素添加定位 position
+			   // 尾部隐藏时，需滚动距离 = 当前操作元素在父元素中偏移量 + 元素占位宽度 - 父元素宽度 + 滚动条卷去宽度
+			   let offset_left = _x + e_width - w_width + scroll_width
+			   if( _x > w_width-e_width){
+			     // 尾部被遮挡
+			     ul.animate({scrollLeft: offset_left+50}, 200)
+			   }else if( _x <0){
+			     // 头部被遮挡时，比较简单，直接控制滚动条位置为 :
+			     // 滚动条当前位置 - 操作元素在父元素中偏移量(此时为负)
+			     ul.animate({scrollLeft: scroll_width + _x }, 200)
+			   }
+			 }
+
+			  document.getElementById("content").innerHTML =
+			  '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=1" width="100%" height="600px"></object>';
+			  document.getElementById('diyu').style.color="#5500FF";
+			  var name='diyu';
+			  
+			   function load_home() {
+			      document.getElementById("content").innerHTML = 
+				  '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=1" width="100%" height="600px"></object>';
+			       if(name=='fushi')
+				  	  document.getElementById('fushi').style.color="#9c9c9c";
+				  	else if(name=='keji')
+				  		document.getElementById('keji').style.color='#9c9c9c';
+				  	else if(name=='renwen')
+				  		document.getElementById('renwen').style.color='#9c9c9c';
+				    else if(name=='wenxue')
+				  		document.getElementById('wenxue').style.color='#9c9c9c';
+				  	else if(name=='yinshi')
+				  		document.getElementById('yinshi').style.color='#9c9c9c';
+				  	else if(name=='zongjiao')
+				  		document.getElementById('zongjiao').style.color='#9c9c9c';
+					document.getElementById('diyu').style.color='#5500FF';
+					name='diyu';
+					scrollX(0);
+				  }
+				function load_home1() {
+				   document.getElementById("content").innerHTML =
+				   '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=2" width="100%" height="600px"></object>';
+				    if(name=='diyu')
+				    	document.getElementById('diyu').style.color="#9c9c9c";
+				    else if(name=='keji')
+				    	document.getElementById('keji').style.color='#9c9c9c';
+				    else if(name=='renwen')
+				    	document.getElementById('renwen').style.color='#9c9c9c';
+				    else if(name=='wenxue')
+				    	document.getElementById('wenxue').style.color='#9c9c9c';
+				    else if(name=='yinshi')
+				    	document.getElementById('yinshi').style.color='#9c9c9c';
+				    else if(name=='zongjiao')
+				    	document.getElementById('zongjiao').style.color='#9c9c9c';
+				   	document.getElementById('fushi').style.color='#5500FF';
+				   	name='fushi';
+					scrollX(1);
+				}  
+				function load_home2() {
+				   document.getElementById("content").innerHTML =
+				   '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=3" width="100%" height="600px"></object>';
+				    if(name=='diyu')
+				    	document.getElementById('diyu').style.color="#9c9c9c";
+				    else if(name=='fushi')
+				    	document.getElementById('fushi').style.color='#9c9c9c';
+				    else if(name=='renwen')
+				    	document.getElementById('renwen').style.color='#9c9c9c';
+				    else if(name=='wenxue')
+				    	document.getElementById('wenxue').style.color='#9c9c9c';
+				    else if(name=='yinshi')
+				    	document.getElementById('yinshi').style.color='#9c9c9c';
+				    else if(name=='zongjiao')
+				    	document.getElementById('zongjiao').style.color='#9c9c9c';
+				   	document.getElementById('keji').style.color='#5500FF';
+				   	name='keji';
+					scrollX(2);
+				} 
+				function load_home3() {
+				   document.getElementById("content").innerHTML =
+				   '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=4" width="100%" height="600px"></object>';
+				   if(name=='diyu')
+				   	   document.getElementById('diyu').style.color="#9c9c9c";
+				   else if(name=='fushi')
+				   	   document.getElementById('fushi').style.color='#9c9c9c';
+				   else if(name=='keji')
+				   	   document.getElementById('keji').style.color='#9c9c9c';
+				   else if(name=='wenxue')
+				   	   document.getElementById('wenxue').style.color='#9c9c9c';
+				   else if(name=='yinshi')
+				   	   document.getElementById('yinshi').style.color='#9c9c9c';
+				   else if(name=='zongjiao')
+				   	   document.getElementById('zongjiao').style.color='#9c9c9c';
+				   document.getElementById('renwen').style.color='#5500FF';
+				   name='renwen';
+				   scrollX (3);
+				} 
+				function load_home4() {
+				   document.getElementById("content").innerHTML =
+				   '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=5" width="100%" height="600px"></object>';
+				    if(name=='diyu')
+				    	   document.getElementById('diyu').style.color="#9c9c9c";
+				    else if(name=='fushi')
+				    	   document.getElementById('fushi').style.color='#9c9c9c';
+				    else if(name=='keji')
+				    	   document.getElementById('keji').style.color='#9c9c9c';
+				    else if(name=='renwen')
+				    	   document.getElementById('renwen').style.color='#9c9c9c';
+				    else if(name=='yinshi')
+				    	   document.getElementById('yinshi').style.color='#9c9c9c';
+				    else if(name=='zongjiao')
+				    	   document.getElementById('zongjiao').style.color='#9c9c9c';
+				   	document.getElementById('wenxue').style.color='#5500FF';
+				   	name='wenxue';
+					scrollX (4);
+				} 
+				function load_home5() {
+				   document.getElementById("content").innerHTML =
+				   '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=6" width="100%" height="600px"></object>';
+				    if(name=='diyu')
+				    	   document.getElementById('diyu').style.color="#9c9c9c";
+				    else if(name=='fushi')
+				    	   document.getElementById('fushi').style.color='#9c9c9c';
+				    else if(name=='keji')
+				    	   document.getElementById('keji').style.color='#9c9c9c';
+				    else if(name=='renwen')
+				    	   document.getElementById('renwen').style.color='#9c9c9c';
+				    else if(name=='wenxue')
+				    	   document.getElementById('wenxue').style.color='#9c9c9c';
+				    else if(name=='zongjiao')
+				    	   document.getElementById('zongjiao').style.color='#9c9c9c';
+				   	document.getElementById('yinshi').style.color='#5500FF';
+				   	name='yinshi';
+					scrollX (5);
+				} 
+				function load_home6() {
+				   document.getElementById("content").innerHTML =
+				   '<object type="text/html" data="../tiaozhuan/weijichelv.html?shijian=7" width="100%" height="600px"></object>';
+				    if(name=='diyu')
+				    	   document.getElementById('diyu').style.color="#9c9c9c";
+				    else if(name=='fushi')
+				    	   document.getElementById('fushi').style.color='#9c9c9c';
+				    else if(name=='keji')
+				    	   document.getElementById('keji').style.color='#9c9c9c';
+				    else if(name=='renwen')
+				    	   document.getElementById('renwen').style.color='#9c9c9c';
+				    else if(name=='wenxue')
+				    	   document.getElementById('wenxue').style.color='#9c9c9c';
+				    else if(name=='yinshi')
+				    	   document.getElementById('yinshi').style.color='#9c9c9c';
+				   	document.getElementById('zongjiao').style.color='#5500FF';
+				   	name='zongjiao';
+					scrollX(6);
+				} 
+		</script>	
+</html>
