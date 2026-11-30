@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no" />
+		<link href="../css/mui.css" rel="stylesheet" />
+		<link href="../css/main.css" rel="stylesheet" />
+		<link href="../css/mui.min.css" rel="stylesheet"/>
+		<link href="../css/default.css" rel="stylesheet"/>
+		<link href="../css/normalize.css" rel="stylesheet"/>
+	</head>
+
+	<body style="background-color: #FFFFFF;">
+		<div style="width: 100%; height: 100%;">
+			<div class="htmleaf-content">
+				<div class="demo-chat" >
+					<b>各国历史总奖牌数</b>
+					<canvas id="canvas" height="450" width="600"></canvas>
+				</div>
+			</div>
+			<div class="htmleaf-content">
+				<div class="demo-chat" >
+					<b>各国历届奥运会奖牌数</b>
+					<canvas id="canvas1" height="450" width="600"></canvas>
+				</div>
+			</div>
+			<div class="htmleaf-content">
+				<div class="demo-chat" >
+					<b>各国各个项目获得奖牌数</b>
+					<canvas id="canvas2" height="450" width="600"></canvas>
+				</div>
+			</div>
+		</div>
+	</body>
+        <script src="../js/mui.js"></script>
+		<script src="../js/mui.min.js"></script>
+		<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
+		<script src="../js/Chart.js"></script>
+		<script src="../js/Chart.min.js"></script>
+		<script>
+		var randomScalingFactor = function(){ return Math.round(Math.random()*100)};
+		
+		var barChartData = {
+			labels : ["中国","美国","俄罗斯","英国","法国","澳大利亚","意大利"],
+			datasets : [
+				{
+					fillColor : "rgba(255, 0, 0, 0.5)",
+					strokeColor : "rgba(255, 0, 0, 0.8)",
+					highlightFill: "rgba(255, 0, 0, 0.7)",
+					highlightStroke: "rgba(255, 0, 0, 1.0)",
+					data : [randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor()]
+				},
+				{
+					fillColor : "rgba(0, 0, 255, 0.5)",
+					strokeColor : "rgba(0, 0, 255, 0.8)",
+					highlightFill : "rgba(0, 0, 255, 0.7)",
+					highlightStroke : "rgba(0, 0, 255, 1.0)",
+					data : [randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor()]
+				}
+			]
+		
+		}
+		var barChartData1 = {
+			labels : ["中国","美国","俄罗斯","英国","法国","澳大利亚","意大利"],
+			datasets : [
+				{
+					fillColor : "rgba(255, 0, 0, 0.5)",
+					strokeColor : "rgba(255, 0, 0, 0.8)",
+					highlightFill: "rgba(255, 0, 0, 0.7)",
+					highlightStroke: "rgba(255, 0, 0, 1.0)",
+					data : [randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor()]
+				},
+				{
+					fillColor : "rgba(0, 0, 255, 0.5)",
+					strokeColor : "rgba(0, 0, 255, 0.8)",
+					highlightFill : "rgba(0, 0, 255, 0.7)",
+					highlightStroke : "rgba(0, 0, 255, 1.0)",
+					data : [randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor()]
+				}
+			]
+		
+		}
+		var barChartData2 = {
+			labels : ["中国","美国","俄罗斯","英国","法国","澳大利亚","意大利"],
+			datasets : [
+				{
+					fillColor : "rgba(255, 0, 0, 0.5)",
+					strokeColor : "rgba(255, 0, 0, 0.8)",
+					highlightFill: "rgba(255, 0, 0, 0.7)",
+					highlightStroke: "rgba(255, 0, 0, 1.0)",
+					data : [randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor()]
+				},
+				{
+					fillColor : "rgba(0, 0, 255, 0.5)",
+					strokeColor : "rgba(0, 0, 255, 0.8)",
+					highlightFill : "rgba(0, 0, 255, 0.7)",
+					highlightStroke : "rgba(0, 0, 255, 1.0)",
+					data : [randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor(),randomScalingFactor()]
+				}
+			]
+		
+		}
+		window.onload = function(){
+			var ctx = document.getElementById("canvas").getContext("2d");
+			window.myBar = new Chart(ctx).Bar(barChartData, {
+				responsive : true
+			});
+			var ctx1 = document.getElementById("canvas1").getContext("2d");
+			window.myBar = new Chart(ctx1).Bar(barChartData1, {
+				responsive : true
+			});
+			var ctx2 = document.getElementById("canvas2").getContext("2d");
+			window.myBar = new Chart(ctx2).Bar(barChartData2, {
+				responsive : true
+			});
+		}
+		
+		</script>
+		<script type="text/javascript">
+			
+			/*$.ajax({
+			    url:"../shujuku/xinwenxiangqing.php?id="+id,
+			    dataType:"json",
+			    async:true,
+			   /* data:{
+						  "action":"ajax",
+						  "num":55
+						  },
+			    type:"get",//请求的方式
+				success:function(data){
+					 if(data == "" ){
+					 	alert('该新闻不存在');
+					 }else
+					 {
+						var t = data[0].content;
+						t=t.replaceAll('\\n',"<br />");
+					 	document.getElementById('title').innerHTML='<p class="xinwen_title">'+data[0].title+'</p>';
+					 	document.getElementById('introduction').innerHTML='<p>'+data[0].site+data[0].source+data[0].pubtime+'</p>';
+					 	document.getElementById('content1').innerHTML='<p>'+t+'</p>';
+						var t=data[0].pictures;
+						if(t!=""){
+							for(var x=0;x<t.length;x++)
+							{
+								if(t[x]=='h')
+								{
+									var p="";
+									for(var j=x;j<t.length;j++)
+									{
+										if(t[j]!='"')
+											p+=t[j];
+										else
+										{
+											x=j;
+											break;
+										}
+									}
+									document.getElementById('img4').innerHTML+='<p><img width="100%" height="300px" src="'+p+'"></p>';
+							    }
+							}
+						  }
+					    }
+				},
+				error:function(){}
+			});*/
+		</script>
+</html>
